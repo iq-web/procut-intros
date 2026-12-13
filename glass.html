@@ -44,6 +44,19 @@ header.top{background:radial-gradient(120% 90% at 80% 0%,#4a1224 0%,var(--bg) 62
 .stripes{position:absolute;inset:-50%;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.06) 22px 26px);animation:st 6s linear infinite}
 @keyframes st{to{transform:translate(52px,0)}}
 
+/* calm background (default) */
+.wm{display:none;position:absolute;width:118%;left:-9%;top:34%;color:rgba(246,238,234,.055);pointer-events:none}
+body:not(.rich) .bgfx{background:radial-gradient(110% 70% at 75% 15%,#4a1224 0%,#1c060e 55%,#0e0307 100%)}
+body:not(.rich) .stripes,body:not(.rich) .rows{display:none}
+body:not(.rich) .blob{filter:blur(34px)}
+body:not(.rich) .b1{opacity:.42;background:radial-gradient(circle,#c2456b,transparent 68%)}
+body:not(.rich) .b2{opacity:.22;background:radial-gradient(circle,#f3b6c7,transparent 65%)}
+body:not(.rich) .b3{opacity:.5}
+body:not(.rich) .wm{display:block}
+.bgsw{display:inline-flex;gap:4px;padding:4px;margin-top:22px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);position:fixed;bottom:16px;left:50%;transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:60;background:rgba(20,5,10,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);white-space:nowrap}
+.bgsw.up{transform:translate(-50%,0)}
+.bgsw button{font:600 13px "Noto Kufi Arabic";color:var(--mute);background:none;border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.bgsw button.on{background:var(--rose);color:#fff}
 /* ---------- mini site UI ---------- */
 .ui{position:absolute;inset:0;z-index:2;padding:44px 12px 0;display:flex;flex-direction:column;gap:12px}
 .nav{height:46px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;flex:none}
@@ -183,7 +196,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
   <p class="lead">هذي الصفحة الرئيسية للموقع مصغّرة. اسحب داخل الموبايل حتى تنزل، ودوس الزر حتى تبيّن كل قطعة شنو نوعها.</p>
   <div class="mapgrid">
    <div class="phone"><div class="screen sB" id="mapScreen">
-    <div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="wm" viewBox="5.2 4.4 166.5 141.7"><use href="#pc"/></svg></div>
     <div class="scroller"><div class="page">
      <div class="mhero" data-k="2"><span class="badge k2">3D زجاج حقيقي</span>
       <div class="glass3d"><svg viewBox="5.2 4.4 166.5 141.7"><use href="#pc" style="color:url(#gl)" fill="url(#gl)"/></svg></div>
@@ -234,7 +247,8 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
  <div class="wrap">
   <div class="chip"><b></b>2 · شكل الزجاج</div>
   <h2>أربع أشكال للزجاج الواجهي</h2>
-  <p class="lead">نفس الشاشة بأربع أنواع زجاج. الخلفية تتحرك حتى تبين شلون كل زجاج يتعامل وياها. اسحب الدائرة الزجاجية بإصبعك فوگ الكتابة، وحرّك إصبعك على الكروت حتى تشوف اللمعة تلحگك.</p>
+  <p class="lead">نفس الشاشة بأربع أنواع زجاج. الخلفية هادئة مثل الموقع الحقيقي، وإذا تريد تختبر قوة الزجاج حوّلها لـ«مزحومة». اسحب الدائرة الزجاجية بإصبعك فوگ الكتابة، وحرّك إصبعك على الكروت حتى تشوف اللمعة تلحگك.</p>
+  <div class="bgsw" role="group" aria-label="الخلفية"><button type="button" class="on" data-bg="calm">خلفية هادئة</button><button type="button" data-bg="rich">خلفية مزحومة (اختبار)</button></div>
   <div class="styles" id="styles"></div>
  </div>
 </section>
@@ -263,7 +277,7 @@ const S=[
 ];
 const LOGO='<svg class="lg"><use href="#pc"/></svg>';
 const nav=`<div class="nav g">${LOGO}<div class="seg g"><span class="on">ع</span><span>EN</span><span>کو</span></div><div class="burger"><i></i></div></div>`;
-const bg=`<div class="bgfx"><div class="stripes"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="rows"><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>BAGHDAD BAGHDAD BAGHDAD BAGHDAD </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>ACADEMY ACADEMY ACADEMY ACADEMY </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div></div></div>`;
+const bg=`<div class="bgfx"><div class="stripes"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="wm" viewBox="5.2 4.4 166.5 141.7"><use href="#pc"/></svg><div class="rows"><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>BAGHDAD BAGHDAD BAGHDAD BAGHDAD </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>ACADEMY ACADEMY ACADEMY ACADEMY </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div></div></div>`;
 const screenUI=()=>`${bg}<div class="ui">${nav}
  <div class="ttl"><small>SERVICES</small><h3>اختار خدمتك</h3></div>
  <div class="card g"><div><b>قصّة كاملة</b><span>رأس + لحية + غسل + تصفيف</span></div><div class="price">25,000<em>دينار</em></div></div>
@@ -283,6 +297,9 @@ document.querySelectorAll('.screen').forEach(s=>{const mv=e=>{s.querySelectorAll
 /* idle highlight drift */
 let ht=0;const drift=()=>{ht+=.008;document.querySelectorAll('.screen:not(:hover) .g').forEach((g,i)=>{g.style.setProperty('--hx',(50+45*Math.sin(ht+i*.7))+'%');g.style.setProperty('--hy',(10+20*Math.cos(ht*1.3+i))+'%')});requestAnimationFrame(drift)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)drift();
 
+/* background switch */
+document.querySelectorAll('.bgsw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.bgsw button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('rich',b.dataset.bg==='rich')}));
+const sw=document.querySelector('.bgsw');new IntersectionObserver(es=>sw.classList.toggle('up',es[0].isIntersecting),{threshold:.05}).observe(document.getElementById('styles'));
 /* map toggle */
 const mt=document.getElementById('mapToggle'),ms=document.getElementById('mapScreen');
 mt.addEventListener('click',()=>{const on=ms.classList.toggle('show');mt.textContent=on?'خفّي العلامات':'بيّن نوع كل قطعة'});
