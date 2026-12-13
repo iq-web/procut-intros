@@ -99,6 +99,16 @@ body:not(.rich) .wm{display:block}
 .sB .g::after,.sC .g::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px 60px at var(--hx,30%) var(--hy,0%),rgba(255,255,255,.28),transparent 70%);pointer-events:none;mix-blend-mode:plus-lighter;transition:background .15s}
 /* C refractive: real lens bending (Chromium); falls back to B */
 .sC.refr .g{-webkit-backdrop-filter:none;backdrop-filter:var(--rf) blur(1.5px) saturate(180%) brightness(1.1)}
+/* P — my pick: iPhone Liquid Glass, upgraded */
+.sP .g{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(3px) saturate(195%) brightness(1.1) contrast(1.04);backdrop-filter:blur(3px) saturate(195%) brightness(1.1) contrast(1.04);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 10px 18px -12px rgba(255,255,255,.5),inset 0 -12px 20px -14px rgba(255,160,190,.4),0 18px 40px -16px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.22);
+ transition:transform .6s cubic-bezier(.25,1.8,.4,1)}
+.sP .g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(var(--ang,135deg),rgba(255,255,255,.95),rgba(255,255,255,.14) 28%,rgba(255,255,255,0) 50%,rgba(255,255,255,.14) 72%,rgba(255,255,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.sP .g::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(140px 70px at var(--hx,30%) var(--hy,0%),rgba(255,255,255,.3),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%);pointer-events:none;mix-blend-mode:plus-lighter}
+.sP.refr .g{-webkit-backdrop-filter:none;backdrop-filter:var(--rf) blur(1.5px) saturate(195%) brightness(1.1)}
+.sP .g.pr{transform:scale(1.04)}
+.sP .lens.g.pr{transform:scale(1.14)}
+.sP .seg span.on{background:rgba(255,255,255,.92);color:#390f1b;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 /* D wine tint */
 .sD .g{background:linear-gradient(135deg,rgba(150,32,64,.5),rgba(57,15,27,.42));-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
  box-shadow:inset 0 1px 0 rgba(255,190,210,.5),inset 0 0 0 1px rgba(255,160,190,.18),inset 0 -12px 24px -12px rgba(255,120,160,.25),0 14px 34px -14px rgba(0,0,0,.7)}
@@ -183,8 +193,8 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
 <header class="top band">
  <div class="wrap">
   <div class="chip"><b></b>PRO CUT · الزجاج</div>
-  <h1>الزجاج بالموقع: وين يكون، وشكله شنو</h1>
-  <p class="lead">نستخدم نوعين من الزجاج. <b>Liquid Glass</b> لواجهة الموقع (الناف، الكروت، شيت الحجز)، و<b>3D Real Glass</b> بس بالهيرو. تحت تشوف خريطة كل قطعة، وأربع أشكال للزجاج الواجهي تگدر تجرّبها بإصبعك، وثلاث خيارات للمجسّم الزجاجي.</p>
+  <h1>الزجاج بالموقع: اخترتلك Liquid Glass Pro</h1>
+  <p class="lead">اخترت زجاج مثل الآيفون الجديد بس مطوّر أكثر، وهو المطبّق على كل الأمثلة بهذي الصفحة. وخليت الأشكال الثانية تحته للمقارنة. نستخدم نوعين من الزجاج. <b>Liquid Glass</b> لواجهة الموقع (الناف، الكروت، شيت الحجز)، و<b>3D Real Glass</b> بس بالهيرو. تحت تشوف خريطة كل قطعة، وأربع أشكال للزجاج الواجهي تگدر تجرّبها بإصبعك، وثلاث خيارات للمجسّم الزجاجي.</p>
  </div>
 </header>
 
@@ -195,7 +205,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
   <h2>وين نستخدم الزجاج ووين لا</h2>
   <p class="lead">هذي الصفحة الرئيسية للموقع مصغّرة. اسحب داخل الموبايل حتى تنزل، ودوس الزر حتى تبيّن كل قطعة شنو نوعها.</p>
   <div class="mapgrid">
-   <div class="phone"><div class="screen sB" id="mapScreen">
+   <div class="phone"><div class="screen sP" id="mapScreen">
     <div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="wm" viewBox="5.2 4.4 166.5 141.7"><use href="#pc"/></svg></div>
     <div class="scroller"><div class="page">
      <div class="mhero" data-k="2"><span class="badge k2">3D زجاج حقيقي</span>
@@ -260,9 +270,9 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
   <h2>3D Real Glass: أي مجسّم بأول شاشة؟</h2>
   <p class="lead">زجاج حقيقي يكسر الضوء ويقلب الكتابة اللي وراه. حرّك إصبعك على الشاشة حتى يلف وياك. الناف فوگه Liquid Glass، حتى تشوف النوعين سوا.</p>
   <div class="heroes">
-   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="logo"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>1</i>لوگو PRO CUT زجاج</div><p>اللوگو نفسه مجسّم زجاج. أقوى هوية: أول شي يشوفه الزبون هو اسم المحل.</p></div>
-   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="razor"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>2</i>شفرة حلاقة زجاج</div><p>شفرة كلاسيكية شفافة، رمز الحلاقة، والكتابة تنكسر من خلال فتحاتها.</p></div>
-   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="scissors"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>3</i>مقص زجاج يقص</div><p>مقص زجاج يفتح ويسد بهدوء، فيه حركة وحياة أكثر.</p></div>
+   <div class="opt"><div class="phone"><div class="screen sP"><div class="view" data-obj="logo"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>1</i>لوگو PRO CUT زجاج</div><p>اللوگو نفسه مجسّم زجاج. أقوى هوية: أول شي يشوفه الزبون هو اسم المحل.</p></div>
+   <div class="opt"><div class="phone"><div class="screen sP"><div class="view" data-obj="razor"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>2</i>شفرة حلاقة زجاج</div><p>شفرة كلاسيكية شفافة، رمز الحلاقة، والكتابة تنكسر من خلال فتحاتها.</p></div>
+   <div class="opt"><div class="phone"><div class="screen sP"><div class="view" data-obj="scissors"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>3</i>مقص زجاج يقص</div><p>مقص زجاج يفتح ويسد بهدوء، فيه حركة وحياة أكثر.</p></div>
   </div>
  </div>
 </section>
@@ -270,6 +280,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-t
 
 <script>
 const S=[
+ ['P','sP','★ اختياري: Liquid Glass Pro','نفس زجاج الآيفون الجديد وأحلى: حافة لامعة تدور ويّا ميلان الموبايل وإصبعك، الزجاج يحني الخلفية مثل العدسة ويكبّرها شوية، ألوان قوس قزح خفيفة على الأطراف، ومن تدوس عليه ينتفخ بنطّة ناعمة مثل iOS.',['أقرب شي لزجاج Apple','ينبض ويّا اللمس','يشتغل بكل الأجهزة'],['الكسر الكامل بأندرويد وكروم؛ بآيفون يبقى بنفس الفخامة بدون انحناء'],2],
  ['A','sA','زجاج مضبّب (Frosted)','الكلاسيكي: ضباب قوي، الخلفية تختفي تقريباً. نظيف وهادي، بس عادي وموجود بهواية مواقع.',['واضح جداً للقراءة','يشتغل بكل الأجهزة'],['أقل تميّز'],0],
  ['B','sB','Liquid Glass (ستايل آيفون الجديد)','زجاج صافي تشوف الخلفية من وراه بألوانها، حافة لامعة مثل حافة الكأس، ولمعة تلحق إصبعك. هذا ستايل Apple الجديد.',['فخم وحديث','يشتغل بآيفون وأندرويد','خفيف على الموبايل'],[],1],
  ['C','sC','زجاج عدسة (يكسر الخلفية)','مثل B بس الحافات تحني الخلفية فعلاً مثل العدسة، وتطلع ألوان قوس قزح خفيفة على الأطراف. أقوى شكل وأقرب لزجاج Apple الحقيقي.',['أقوى تأثير بصري','الكسر حقيقي مو رسمة'],['الكسر يشتغل بكروم وأندرويد؛ على آيفون يطلع مثل B'],0],
@@ -287,7 +298,7 @@ const screenUI=()=>`${bg}<div class="ui">${nav}
   <div class="cta">التالي: اختار اليوم ←</div></div>
  </div><div class="lens g">اسحبني</div>`;
 document.getElementById('styles').innerHTML=S.map(([L,c,n,d,pro,con,rec])=>`<div class="opt"><div class="phone"><div class="screen ${c}">${screenUI()}</div></div>
- <div class="tag"><i>${L}</i>${n}${rec?'<span class="rec">ننصح بيه</span>':''}</div><p>${d}</p><div class="pros">${pro.map(x=>`<span>${x}</span>`).join('')}${con.map(x=>`<span class="w">${x}</span>`).join('')}</div></div>`).join('');
+ <div class="tag"><i>${L}</i>${n}${rec===2?'<span class="rec">هذا اللي اخترته</span>':''}</div><p>${d}</p><div class="pros">${pro.map(x=>`<span>${x}</span>`).join('')}${con.map(x=>`<span class="w">${x}</span>`).join('')}</div></div>`).join('');
 
 /* draggable lens */
 document.querySelectorAll('.lens').forEach(l=>{let sx,sy,ox,oy;l.addEventListener('pointerdown',e=>{l.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=l.offsetLeft;oy=l.offsetTop});
@@ -300,6 +311,11 @@ let ht=0;const drift=()=>{ht+=.008;document.querySelectorAll('.screen:not(:hover
 /* background switch */
 document.querySelectorAll('.bgsw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.bgsw button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('rich',b.dataset.bg==='rich')}));
 const sw=document.querySelector('.bgsw');new IntersectionObserver(es=>sw.classList.toggle('up',es[0].isIntersecting),{threshold:.05}).observe(document.getElementById('styles'));
+/* press spring + tilt */
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.sP .g');if(!g)return;g.classList.add('pr');const up=()=>{g.classList.remove('pr');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+const setAng=a=>document.querySelectorAll('.sP .g').forEach(g=>g.style.setProperty('--ang',a+'deg'));
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;setAng(135+e.gamma*2.2);document.querySelectorAll('.sP .g').forEach(g=>{g.style.setProperty('--hx',(50+e.gamma*1.6)+'%');g.style.setProperty('--hy',(Math.max(-20,Math.min(60,(e.beta-40)*1.2)))+'%')})});
+document.querySelectorAll('.screen').forEach(s=>s.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect();setAng(100+((e.clientX-b.left)/b.width)*80)}));
 /* map toggle */
 const mt=document.getElementById('mapToggle'),ms=document.getElementById('mapScreen');
 mt.addEventListener('click',()=>{const on=ms.classList.toggle('show');mt.textContent=on?'خفّي العلامات':'بيّن نوع كل قطعة'});
@@ -309,15 +325,15 @@ setTimeout(()=>{if(!ms.classList.contains('show'))mt.click()},2500);
 const chromium=!!window.chrome&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&CSS.supports('backdrop-filter','blur(1px)');
 if(chromium){
  const host=document.getElementById('filters');let n=0;
- const lensMap=(w,h,r,edge)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+ const lensMap=(w,h,r,edge,mag=0)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r);
    const ox=Math.max(qx,0),oy=Math.max(qy,0),dist=Math.hypot(ox,oy)+Math.min(Math.max(qx,qy),0)-r;const inside=-dist;let dx=0,dy=0;
    if(inside>0&&inside<edge){let nx,ny;if(qx>0&&qy>0){const l=Math.hypot(ox,oy)||1;nx=ox/l*Math.sign(px);ny=oy/l*Math.sign(py)}else if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=Math.sign(py)}
     const k=Math.pow(1-inside/edge,2);dx=-nx*k;dy=-ny*k}
-   const o=(j*w+i)*4;d[o]=128+dx*127;d[o+1]=128+dy*127;d[o+2]=128;d[o+3]=255}
+   if(inside>0&&mag){dx-=px/(w/2)*mag;dy-=py/(h/2)*mag}dx=Math.max(-1,Math.min(1,dx));dy=Math.max(-1,Math.min(1,dy));const o=(j*w+i)*4;d[o]=128+dx*127;d[o+1]=128+dy*127;d[o+2]=128;d[o+3]=255}
   x.putImageData(im,0,0);return c.toDataURL()};
- const apply=g=>{const b=g.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(w<10||h<10)return;const r=Math.min(parseFloat(getComputedStyle(g).borderTopLeftRadius)||0,h/2,w/2),id='rf'+(n++),sc=Math.min(60,Math.max(18,Math.min(w,h)*.5)),edge=Math.min(w,h)*.38;
-  const href=lensMap(w,h,r,edge);
+ const apply=(g,mag=0)=>{const b=g.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(w<10||h<10)return;const r=Math.min(parseFloat(getComputedStyle(g).borderTopLeftRadius)||0,h/2,w/2),id='rf'+(n++),sc=Math.min(60,Math.max(18,Math.min(w,h)*.5)),edge=Math.min(w,h)*.38;
+  const href=lensMap(w,h,r,edge,mag);
   host.insertAdjacentHTML('beforeend',`<svg width="0" height="0"><filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
    <feImage href="${href}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
    <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="dR"/>
@@ -328,8 +344,8 @@ if(chromium){
    <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="bb"/>
    <feBlend in="r" in2="gg" mode="screen" result="rg"/><feBlend in="rg" in2="bb" mode="screen"/></filter></svg>`);
   g.style.setProperty('--rf',`url(#${id})`)};
- const sc=document.querySelector('.sC');
- if(sc){const run=()=>{sc.classList.add('refr');sc.querySelectorAll('.g').forEach(apply)};document.fonts.ready.then(()=>requestAnimationFrame(run))}
+ const run=()=>{const sc=document.querySelector('.styles .sC');sc.classList.add('refr');sc.querySelectorAll('.g').forEach(g=>apply(g));const sp=document.querySelector('.styles .sP');sp.classList.add('refr');sp.querySelectorAll('.g').forEach(g=>apply(g,.1))};document.fonts.ready.then(()=>requestAnimationFrame(run));
+ window.lensHero=scr=>{scr.classList.add('refr');scr.querySelectorAll('.g').forEach(g=>apply(g,.1))};
 } else {
  const tagC=document.querySelectorAll('.opt .tag')[2];
 }
@@ -345,6 +361,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 await document.fonts.load('900 100px "Inter Tight"').catch(()=>{});
 document.querySelectorAll('.hui').forEach(h=>h.innerHTML=`<div class="nav g"><svg class="lg"><use href="#pc"/></svg><div class="seg g"><span class="on">ع</span><span>EN</span><span>کو</span></div><div class="burger"><i></i></div></div>
  <div class="htxt"><h3>حلاقة<br>بمستوى <em>آخر.</em></h3><p>صالون وأكاديمية حلاقة في قلب بغداد.</p><div class="row"><div class="cta">احجز موعدك ←</div><div class="sec g">الخدمات</div></div></div>`);
+requestAnimationFrame(()=>window.lensHero&&document.querySelectorAll('.heroes .screen').forEach(s=>window.lensHero(s)));
 
 function backdrop(){const c=document.createElement('canvas');c.width=700;c.height=1400;const x=c.getContext('2d');
  const g=x.createRadialGradient(350,520,30,350,600,800);g.addColorStop(0,'#82203c');g.addColorStop(.5,'#3d0f1c');g.addColorStop(1,'#12030a');x.fillStyle=g;x.fillRect(0,0,700,1400);
