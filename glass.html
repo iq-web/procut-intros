@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO CUT glass options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Inter+Tight:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0307;--rose:#e9789a;--rose2:#f3b6c7;--cream:#f6eeea;--mute:#c9aab3;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.7 "Noto Kufi Arabic","Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(40px,7vw,90px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:800}
+h1{font-size:clamp(30px,5.4vw,54px)}h2{font-size:clamp(24px,3.6vw,38px)}
+p{margin:0}
+.lead{color:var(--mute);max-width:64ch;margin-top:14px;font-size:clamp(15px,1.6vw,17px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;color:var(--rose2);margin-bottom:14px}
+.chip b{width:7px;height:7px;border-radius:50%;background:var(--rose)}
+header.top{background:radial-gradient(120% 90% at 80% 0%,#4a1224 0%,var(--bg) 62%);border-bottom:1px solid var(--line)}
+.sep{border-top:1px solid var(--line)}
+
+/* ---------- phone ---------- */
+.phone{position:relative;width:min(100%,330px);margin-inline:auto;aspect-ratio:9/18.5;border-radius:42px;padding:10px;background:linear-gradient(145deg,#2a2a2e,#0b0b0d);box-shadow:0 30px 60px -20px rgba(0,0,0,.85),inset 0 0 0 1.5px #3a3a40}
+.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#12040a;isolation:isolate;container-type:inline-size}
+.screen::after{content:"";position:absolute;top:10px;left:50%;width:30%;height:22px;transform:translateX(-50%);background:#000;border-radius:99px;z-index:50;pointer-events:none}
+
+/* ---------- live background ---------- */
+.bgfx{position:absolute;inset:0;overflow:hidden;z-index:0;background:radial-gradient(90% 60% at 70% 20%,#5a1428 0%,#1a050c 60%,#0c0206 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.95}
+.b1{width:70%;aspect-ratio:1;background:radial-gradient(circle at 35% 35%,#ff8fb0,#b8365e 45%,transparent 70%);top:8%;right:-15%;animation:fl1 9s ease-in-out infinite alternate}
+.b2{width:60%;aspect-ratio:1;background:radial-gradient(circle at 40% 40%,#f6eeea,#e9789a 30%,transparent 65%);top:46%;left:-18%;animation:fl2 11s ease-in-out infinite alternate}
+.b3{width:45%;aspect-ratio:1;background:radial-gradient(circle,#8a2340,transparent 70%);bottom:-8%;right:10%;animation:fl1 13s ease-in-out infinite alternate-reverse}
+@keyframes fl1{to{transform:translate(-40%,30%) scale(1.15)}}
+@keyframes fl2{to{transform:translate(50%,-25%) scale(.9)}}
+.rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;direction:ltr}
+.rows div{white-space:nowrap;font:900 21cqw/1 "Inter Tight",sans-serif;letter-spacing:-.02em;animation:mq 14s linear infinite}
+.rows div:nth-child(2n){animation-direction:reverse;-webkit-text-stroke:1.5px rgba(246,238,234,.55);color:transparent}
+.rows div:nth-child(2n+1){color:rgba(246,238,234,.18)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stripes{position:absolute;inset:-50%;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.06) 22px 26px);animation:st 6s linear infinite}
+@keyframes st{to{transform:translate(52px,0)}}
+
+/* ---------- mini site UI ---------- */
+.ui{position:absolute;inset:0;z-index:2;padding:44px 12px 0;display:flex;flex-direction:column;gap:12px}
+.nav{height:46px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;flex:none}
+.nav svg.lg{height:24px;width:auto;color:#fff}
+.seg{display:flex;gap:2px;padding:3px;border-radius:99px;font:800 10px/1 "Inter Tight","Noto Kufi Arabic",sans-serif}
+.seg span{padding:6px 9px;border-radius:99px;color:rgba(246,238,234,.75)}
+.seg span.on{background:rgba(233,120,154,.95);color:#fff}
+.burger{width:30px;height:30px;display:grid;place-items:center}
+.burger i{display:block;width:15px;height:1.6px;background:#fff;border-radius:2px;box-shadow:0 5px 0 #fff}
+.ttl{padding:4px 6px 0}
+.ttl small{font:800 9px/1 "Inter Tight",sans-serif;letter-spacing:.2em;color:var(--rose2)}
+.ttl h3{font-size:22px;margin-top:6px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.card{border-radius:24px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card b{display:block;font-size:14px}
+.card span{font-size:11px;color:rgba(246,238,234,.72)}
+.price{font:800 15px/1 "Inter Tight",sans-serif;white-space:nowrap;text-align:left}
+.price em{display:block;font:600 9px/1.6 "Noto Kufi Arabic";font-style:normal;color:rgba(246,238,234,.6)}
+.sheet{margin-top:auto;margin-inline:-12px;border-radius:30px 30px 0 0;padding:10px 16px 18px;display:flex;flex-direction:column;gap:11px}
+.handle{width:38px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);margin:0 auto 2px}
+.steps{display:flex;gap:5px;align-items:center;font-size:10px;color:rgba(246,238,234,.7)}
+.steps i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.18)}
+.steps i.on{background:var(--rose)}
+.sheet h4{margin:0;font-size:13px}
+.barbers{display:flex;justify-content:space-between}
+.bb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:rgba(246,238,234,.8)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 "Noto Kufi Arabic"}
+.bb.on .av{outline:2px solid var(--rose);outline-offset:2px}
+.cta{height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#c2456b,#6e1630);box-shadow:0 10px 30px -8px rgba(233,80,130,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.lens{position:absolute;z-index:6;width:86px;height:86px;border-radius:50%;left:20px;top:46%;touch-action:none;cursor:grab;display:grid;place-items:center;font-size:10px;color:#fff;font-weight:600;user-select:none;-webkit-user-select:none}
+.lens:active{cursor:grabbing}
+
+/* ---------- glass styles ---------- */
+.g{position:relative;isolation:isolate}
+/* A frosted */
+.sA .g{background:rgba(28,6,13,.38);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+/* B liquid */
+.sB .g,.sC .g{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(5px) saturate(185%) brightness(1.12);backdrop-filter:blur(5px) saturate(185%) brightness(1.12);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.18),inset 1.5px 0 0 rgba(255,255,255,.14),inset -1.5px 0 0 rgba(255,255,255,.14),inset 0 0 22px rgba(255,255,255,.07),0 14px 34px -14px rgba(0,0,0,.65)}
+.sB .g::before,.sC .g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.sB .g::after,.sC .g::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px 60px at var(--hx,30%) var(--hy,0%),rgba(255,255,255,.28),transparent 70%);pointer-events:none;mix-blend-mode:plus-lighter;transition:background .15s}
+/* C refractive: real lens bending (Chromium); falls back to B */
+.sC.refr .g{-webkit-backdrop-filter:none;backdrop-filter:var(--rf) blur(1.5px) saturate(180%) brightness(1.1)}
+/* D wine tint */
+.sD .g{background:linear-gradient(135deg,rgba(150,32,64,.5),rgba(57,15,27,.42));-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+ box-shadow:inset 0 1px 0 rgba(255,190,210,.5),inset 0 0 0 1px rgba(255,160,190,.18),inset 0 -12px 24px -12px rgba(255,120,160,.25),0 14px 34px -14px rgba(0,0,0,.7)}
+.sD .seg span.on{background:#f6eeea;color:#390f1b}
+
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(34px,4vw,52px);margin-top:40px}
+.opt .tag{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-top:18px}
+.opt .tag i{font:900 14px/1 "Inter Tight";font-style:normal;color:#390f1b;background:var(--rose2);border-radius:99px;width:30px;height:30px;display:grid;place-items:center}
+.opt p{color:var(--mute);font-size:14px;margin-top:6px;max-width:44ch}
+.pros{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pros span{font-size:11.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.pros span.w{color:#ffc9a8;border-color:rgba(255,180,140,.3)}
+.rec{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--rose);color:#fff;margin-inline-start:6px}
+
+/* ---------- map ---------- */
+.mapgrid{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:clamp(28px,5vw,70px);align-items:start;margin-top:40px}
+@media (max-width:760px){.mapgrid{grid-template-columns:1fr}}
+.scroller{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;z-index:2}
+.scroller::-webkit-scrollbar{display:none}
+.page{position:relative;padding:44px 12px 30px;display:flex;flex-direction:column;gap:14px}
+.mhero{height:350px;margin:-44px -12px 0;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(80% 60% at 50% 45%,#6a1a33,#14040a 75%)}
+.mhero .glass3d{width:44%;margin-top:-34px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:bob 5s ease-in-out infinite}
+.mhero .glass3d svg{width:100%;height:auto;display:block}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.mhero .nav{position:absolute;top:44px;left:12px;right:12px}
+.mhero h3{position:absolute;bottom:16px;right:16px;font-size:22px}
+.mtitle{font-size:16px;font-weight:800;padding:6px 4px 0}
+.mtxt{font-size:11.5px;color:rgba(246,238,234,.72);padding:0 4px}
+.brow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bcard{border-radius:18px;padding:12px 6px;text-align:center;font-size:10px}
+.bcard .av{margin:0 auto 6px;width:38px;height:38px}
+.contact{border-radius:22px;padding:14px;font-size:11px;display:flex;flex-direction:column;gap:6px}
+.mapbox{height:110px;border-radius:18px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),linear-gradient(160deg,#2a0d17,#170509);position:relative}
+.mapbox::after{content:"";position:absolute;left:50%;top:46%;width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--rose);transform:translate(-50%,-50%) rotate(-45deg)}
+.foot{font-size:10px;color:rgba(246,238,234,.5);text-align:center;padding:10px 0 4px;border-top:1px solid rgba(255,255,255,.08)}
+.fab{position:absolute;bottom:16px;left:14px;z-index:8;height:44px;padding:0 18px;border-radius:99px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+:where([data-k]){position:relative}
+.badge{position:absolute;top:-8px;left:8px;z-index:9;font:800 9px/1 "Noto Kufi Arabic";padding:4px 8px;border-radius:99px;white-space:nowrap;opacity:0;transform:translateY(4px) scale(.9);transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.show .badge{opacity:1;transform:none}
+.mhero>.badge.k2{top:96px;left:14px}
+.badge.k1{background:var(--rose);color:#fff}
+.badge.k2{background:#fff;color:#390f1b}
+.badge.k0{background:#3a2a30;color:#d9c3ca;border:1px solid rgba(255,255,255,.18)}
+.show [data-k="0"]{outline:1.5px dashed rgba(255,255,255,.25);outline-offset:3px;border-radius:14px}
+.show [data-k="1"]{outline:2px solid var(--rose);outline-offset:3px}
+.show [data-k="2"]{outline:2px solid #fff;outline-offset:-6px}
+.legend{display:flex;flex-direction:column;gap:18px}
+.lg-item{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.025)}
+.lg-item h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.lg-item h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.lg-item ul{margin:10px 0 0;padding:0 18px 0 0;color:var(--mute);font-size:14px}
+.lg-item li{margin:3px 0}
+.lg-item li b{color:var(--cream);font-weight:600}
+.toggle{margin-top:6px;align-self:flex-start;font:800 14px "Noto Kufi Arabic";color:#fff;background:linear-gradient(135deg,#c2456b,#6e1630);border:0;border-radius:99px;padding:12px 22px;cursor:pointer;box-shadow:0 10px 30px -10px rgba(233,80,130,.7)}
+
+/* ---------- 3D heroes ---------- */
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(34px,4vw,52px);margin-top:40px}
+.view{position:absolute;inset:0;z-index:0;touch-action:pan-y}
+.view canvas{display:block;width:100%!important;height:100%!important}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:rgba(246,238,234,.5)}
+.hui{position:absolute;inset:0;z-index:3;padding:44px 12px 18px;display:flex;flex-direction:column;pointer-events:none}
+.hui .nav{pointer-events:auto}
+.hui .htxt{margin-top:auto;padding:0 6px}
+.hui h3{font-size:28px;line-height:1.25}
+.hui h3 em{font-style:normal;background:linear-gradient(90deg,#ff9fbb,#e9789a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hui p{font-size:11.5px;color:rgba(246,238,234,.7);margin:8px 0 14px}
+.hui .row{display:flex;gap:8px}
+.hui .cta{flex:1.4;pointer-events:auto}
+.hui .sec{flex:1;height:46px;border-radius:99px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.hint{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:4;font-size:10px;color:rgba(246,238,234,.55);white-space:nowrap;pointer-events:none}
+footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><symbol id="pc" viewBox="5.2 4.4 166.5 141.7"><path fill="currentColor" fill-rule="evenodd" d="M56.40 118.30 55.80 118.10 42.20 117.90 40.50 118.10 39.10 119.30 39.00 121.80 39.30 124.40 39.30 127.00 38.60 129.50 37.10 130.90 35.10 131.80 33.50 131.90 33.00 132.30 32.80 132.80 32.80 143.10 32.90 143.50 33.30 143.90 43.40 144.00 45.20 143.80 46.80 143.20 49.00 142.90 50.40 142.10 51.20 141.90 53.00 140.70 54.90 139.00 55.70 138.10 56.80 136.20 57.00 135.60 57.10 133.80 57.90 130.60 57.90 120.60 57.40 119.40ZM118.30 78.10 117.10 79.30 116.90 79.90 116.90 95.20 117.20 96.20 117.80 96.80 118.90 97.10 120.20 97.00 120.60 96.80 125.80 91.70 128.30 90.20 129.30 90.00 131.30 90.00 131.80 90.20 132.30 90.80 132.20 106.80 131.80 108.00 129.60 110.40 129.20 111.10 129.20 111.50 129.80 112.40 131.70 114.40 132.20 115.80 132.10 121.80 132.50 127.80 132.50 131.60 131.80 136.10 131.10 137.20 130.60 138.50 129.00 140.90 129.00 142.50 129.60 143.00 130.50 143.20 154.60 143.00 155.30 142.20 155.40 141.20 153.80 138.30 153.10 137.50 152.90 136.60 152.20 135.60 151.90 133.90 151.90 126.10 151.50 120.00 151.70 117.10 152.10 114.60 154.10 112.50 154.90 111.40 154.70 110.40 152.20 107.70 151.90 106.90 151.90 90.80 152.30 90.20 152.80 90.00 156.20 90.10 158.10 91.10 159.50 92.10 164.80 96.70 165.80 97.10 167.00 97.10 167.60 96.90 168.40 95.70 168.80 93.80 168.80 89.00 168.50 85.40 168.60 80.60 168.10 79.00 167.50 78.20 166.50 77.90 118.90 77.90ZM61.10 78.20 60.20 79.10 60.00 79.90 61.70 82.70 62.10 84.10 62.90 85.80 63.30 103.70 62.90 107.50 61.80 109.30 60.40 111.00 60.30 111.70 62.40 114.20 63.00 115.50 63.00 132.40 63.80 134.80 64.00 136.00 65.10 137.90 66.20 139.20 67.90 140.70 70.20 142.00 71.20 142.20 72.70 142.90 79.30 144.00 95.90 143.90 99.10 143.20 102.10 142.80 103.20 142.20 104.70 141.80 105.40 141.20 106.30 140.90 107.70 139.90 109.90 137.60 110.80 135.90 111.20 134.00 111.80 132.30 112.00 130.80 112.00 123.90 111.80 120.30 112.00 115.00 112.30 114.30 113.90 112.60 114.60 111.40 114.30 110.40 112.30 108.10 112.00 107.40 112.00 99.60 111.60 93.70 111.60 90.50 112.10 85.40 112.80 84.30 114.20 81.30 114.80 80.50 114.90 79.40 114.70 79.00 113.70 78.10 112.40 77.90 91.60 77.90 90.40 78.30 89.80 79.40 90.00 81.00 91.60 83.40 92.90 86.80 92.90 129.70 92.70 130.30 91.30 131.80 88.60 132.70 86.10 132.70 83.60 131.90 82.20 130.60 81.90 129.70 81.70 128.00 82.00 121.20 82.00 107.20 81.80 105.60 82.00 87.40 82.10 86.60 82.80 85.30 83.10 84.00 84.90 81.10 85.20 80.20 85.20 79.20 84.50 78.20 83.50 77.90 68.70 77.90 67.60 78.10 61.90 77.90ZM33.20 78.10 32.80 78.80 32.80 89.20 33.10 89.80 33.50 90.00 34.70 90.20 35.80 90.80 37.10 91.20 37.80 91.80 38.80 93.10 39.00 94.50 39.40 95.60 39.10 100.60 38.90 101.50 38.90 102.20 39.20 102.90 40.10 103.80 40.60 104.00 56.00 104.00 56.70 103.70 57.50 102.60 57.90 101.60 57.90 91.60 57.10 88.60 57.00 86.40 55.90 84.40 55.20 83.50 52.30 80.90 50.70 80.00 49.50 79.70 47.90 78.90 46.10 78.80 44.30 78.30 41.90 78.00 36.00 77.90ZM18.10 76.80 17.00 77.20 16.10 78.50 15.80 80.40 13.00 82.40 11.80 83.70 10.00 86.60 9.80 87.90 8.90 90.30 8.90 107.00 8.60 107.80 6.30 110.80 6.20 111.60 8.60 114.60 8.90 115.40 8.90 132.40 9.70 134.10 10.10 135.70 11.30 137.50 12.60 138.90 14.60 140.20 15.80 141.30 16.00 141.80 16.00 143.30 17.10 144.80 17.50 145.00 25.00 145.10 25.90 144.90 26.40 144.50 26.50 140.60 26.00 140.00 25.30 139.80 23.50 138.80 23.00 138.20 22.90 137.00 23.40 136.30 25.00 135.90 26.00 135.10 26.50 134.00 26.50 132.70 25.90 131.00 23.50 128.40 23.20 127.90 23.10 127.10 23.40 126.40 25.00 124.80 25.50 123.70 25.40 117.90 25.60 115.80 24.70 114.00 23.30 112.50 22.90 111.50 22.90 110.50 23.30 109.60 25.00 107.50 25.80 105.70 25.80 98.80 25.20 97.60 24.00 96.40 23.40 95.50 23.30 94.90 24.20 93.30 26.00 91.40 26.50 90.00 26.50 88.60 25.90 87.30 25.20 86.90 23.90 86.70 23.30 86.10 23.20 85.30 23.40 84.80 24.00 84.20 25.60 83.80 26.00 83.50 26.40 82.80 26.60 78.10 26.40 77.40 25.30 76.80ZM56.60 9.10 54.60 7.90 52.90 7.20 51.30 6.80 36.10 6.80 27.30 6.60 10.60 6.90 9.30 8.00 8.90 8.90 9.00 9.50 9.80 10.90 10.10 12.40 10.60 13.00 10.90 14.00 11.30 34.90 10.80 38.30 8.70 40.80 8.40 41.90 8.90 42.90 10.60 44.90 10.90 45.70 11.30 52.20 11.30 57.90 10.80 65.90 10.00 67.20 9.60 68.60 8.90 69.40 7.90 71.20 7.80 72.80 8.30 73.70 9.00 74.00 15.00 74.10 33.20 74.00 33.70 73.80 34.40 72.90 34.50 72.40 34.30 71.80 32.30 69.30 31.80 68.20 31.10 67.50 30.90 66.60 30.20 65.40 30.00 64.40 30.00 48.80 30.30 48.10 31.30 47.40 32.40 47.10 42.40 47.30 47.60 46.90 49.30 46.10 51.10 45.90 52.50 45.10 53.80 44.70 56.50 43.00 58.50 40.80 59.70 38.20 60.00 37.00 60.00 15.30 59.70 14.10 58.60 11.50 57.70 10.20ZM40.10 20.10 40.80 20.90 41.00 22.90 41.00 32.20 40.70 35.10 39.20 37.00 37.80 37.80 31.40 37.90 30.40 37.60 30.10 37.20 29.90 34.90 30.10 25.40 30.00 20.90 30.30 20.10 31.10 19.70 35.70 19.40 38.10 19.40ZM109.70 8.10 106.50 6.90 97.60 6.40 90.50 6.40 79.70 6.80 63.80 6.80 62.80 7.00 62.20 7.40 61.80 8.40 61.90 10.00 62.70 11.30 63.10 12.90 63.70 13.90 63.90 14.70 63.90 37.60 62.90 39.40 61.20 41.30 61.10 42.00 61.30 42.50 63.50 45.00 63.90 46.00 63.90 65.20 63.10 66.90 62.80 68.00 61.20 70.60 60.50 72.10 60.40 72.90 60.80 73.70 61.40 74.00 62.30 74.10 82.60 74.10 84.80 74.00 85.40 73.80 85.80 73.40 86.00 72.80 85.90 72.10 84.20 69.50 84.00 68.60 83.10 67.20 82.80 64.50 82.70 58.10 83.00 53.60 83.00 47.30 83.20 46.60 83.80 46.10 84.50 46.10 84.90 46.30 85.70 47.20 86.70 48.90 87.00 50.80 87.80 52.50 88.00 54.60 88.80 56.60 88.90 58.00 89.80 60.00 90.00 61.90 90.80 63.30 90.90 65.20 91.30 67.60 90.70 69.70 89.00 72.10 89.00 73.20 89.50 73.80 90.60 74.10 113.60 74.10 114.60 73.90 115.00 73.50 115.00 71.70 114.50 70.90 112.30 68.70 111.80 67.50 111.10 66.50 110.80 65.50 110.10 64.20 109.90 63.10 109.10 61.60 108.90 60.40 108.20 59.40 107.80 57.60 107.10 56.50 106.80 55.10 106.20 54.20 105.90 53.10 105.40 52.40 104.80 50.90 102.80 47.80 100.50 45.70 100.50 45.40 100.80 45.10 102.00 44.80 103.10 44.10 103.70 44.00 106.70 42.10 107.50 41.80 110.50 39.40 112.80 36.70 113.80 34.00 114.00 31.20 113.90 14.70 112.70 11.20 111.70 9.90ZM93.10 20.00 93.70 20.50 93.90 21.20 93.80 33.10 92.10 35.80 89.90 37.60 88.60 38.00 87.20 38.80 84.30 38.80 83.30 37.90 82.80 36.20 82.70 30.60 83.00 26.70 83.00 20.60 83.40 20.00 83.90 19.80 91.50 19.70ZM125.60 7.10 124.80 7.70 123.60 8.10 121.30 9.90 119.10 12.40 118.80 13.40 118.00 14.70 117.10 20.50 117.10 26.10 117.60 32.10 117.40 35.90 116.70 38.40 114.40 41.10 114.40 41.70 114.90 42.50 116.70 44.50 117.40 46.60 117.60 50.20 117.10 56.90 117.10 61.90 117.80 65.40 117.90 66.90 119.20 69.40 120.40 70.90 122.80 72.70 125.60 74.00 127.50 74.20 130.30 75.00 151.10 75.00 154.30 74.30 157.70 73.90 158.90 73.30 160.30 73.00 161.50 72.20 162.40 71.90 163.70 70.90 165.80 68.70 166.90 66.80 167.20 65.00 167.90 63.50 168.00 45.00 168.20 44.50 169.90 42.60 170.70 41.40 170.30 40.30 168.20 37.80 168.00 37.30 168.00 18.30 167.70 16.60 167.20 15.60 167.00 14.30 165.80 12.00 164.60 10.50 161.70 8.20 159.20 7.00 157.30 6.70 155.50 5.90 152.80 5.90 145.90 5.40 140.70 5.40 133.00 5.90 129.80 5.90 127.80 6.70ZM141.40 18.80 145.50 19.00 146.60 19.40 147.70 20.40 147.90 20.80 148.60 23.90 148.60 27.70 148.10 32.30 148.40 44.60 148.10 46.90 148.10 49.90 148.60 54.20 148.50 59.00 147.90 61.30 147.00 62.50 144.70 63.70 143.20 63.90 140.10 63.80 137.40 62.70 136.10 61.00 135.90 58.20 136.10 49.90 136.00 22.30 136.40 20.90 138.20 19.20Z"/></symbol>
+ <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#f3b6c7" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs>
+</svg>
+<div id="filters" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+
+<header class="top band">
+ <div class="wrap">
+  <div class="chip"><b></b>PRO CUT · الزجاج</div>
+  <h1>الزجاج بالموقع: وين يكون، وشكله شنو</h1>
+  <p class="lead">نستخدم نوعين من الزجاج. <b>Liquid Glass</b> لواجهة الموقع (الناف، الكروت، شيت الحجز)، و<b>3D Real Glass</b> بس بالهيرو. تحت تشوف خريطة كل قطعة، وأربع أشكال للزجاج الواجهي تگدر تجرّبها بإصبعك، وثلاث خيارات للمجسّم الزجاجي.</p>
+ </div>
+</header>
+
+<!-- ============ MAP ============ -->
+<section class="band">
+ <div class="wrap">
+  <div class="chip"><b></b>1 · الخريطة</div>
+  <h2>وين نستخدم الزجاج ووين لا</h2>
+  <p class="lead">هذي الصفحة الرئيسية للموقع مصغّرة. اسحب داخل الموبايل حتى تنزل، ودوس الزر حتى تبيّن كل قطعة شنو نوعها.</p>
+  <div class="mapgrid">
+   <div class="phone"><div class="screen sB" id="mapScreen">
+    <div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="scroller"><div class="page">
+     <div class="mhero" data-k="2"><span class="badge k2">3D زجاج حقيقي</span>
+      <div class="glass3d"><svg viewBox="5.2 4.4 166.5 141.7"><use href="#pc" style="color:url(#gl)" fill="url(#gl)"/></svg></div>
+      <div class="nav g" data-k="1"><span class="badge k1">Liquid Glass</span><svg class="lg"><use href="#pc"/></svg><div class="seg g"><span class="on">ع</span><span>EN</span><span>کو</span></div><div class="burger"><i></i></div></div>
+      <h3 data-k="0">حلاقة بمستوى آخر.<span class="badge k0">بدون زجاج</span></h3>
+     </div>
+     <div class="mtitle" data-k="0">الخدمات<span class="badge k0">بدون زجاج</span></div>
+     <div class="card g" data-k="1"><span class="badge k1">Liquid Glass</span><div><b>قصّة كاملة</b><span>رأس + لحية + غسل + تصفيف</span></div><div class="price">25,000<em>دينار</em></div></div>
+     <div class="card g" data-k="1"><div><b>هايدرافيشل VIP</b><span>7 خطوات عناية بالبشرة</span></div><div class="price">40,000<em>دينار</em></div></div>
+     <div class="card g" data-k="1"><div><b>مانيكير + باديكير</b><span>عناية كاملة بالأظافر</span></div><div class="price">25,000<em>دينار</em></div></div>
+     <div class="mtitle" data-k="0">الحلاقين<span class="badge k0">بدون زجاج</span></div>
+     <div class="brow">
+      <div class="bcard g" data-k="1"><span class="badge k1">Liquid Glass</span><div class="av g">غ</div>غدير</div>
+      <div class="bcard g"><div class="av g">أ</div>احمد وضاح</div>
+      <div class="bcard g"><div class="av g">س</div>سلوم</div>
+     </div>
+     <div class="mtitle" data-k="0">الأكاديمية<span class="badge k0">بدون زجاج</span></div>
+     <p class="mtxt" data-k="0">دورات حلاقة احترافية على يد نجوم PRO CUT.</p>
+     <div class="contact g" data-k="1"><span class="badge k1">Liquid Glass</span><b style="font-size:13px">زورنا ببغداد</b><span>يومياً 12 الظهر – 12 بالليل</span><span>واتساب: 0776 197 7702</span></div>
+     <div class="mapbox" data-k="0"><span class="badge k0">الخريطة بدون زجاج</span></div>
+     <div class="foot" data-k="0">© PRO CUT — Barbershop &amp; Academy<span class="badge k0">الفوتر بدون زجاج</span></div>
+     <div style="height:50px"></div>
+    </div></div>
+    <div class="fab g" data-k="1"><span class="badge k1">زر حجز عائم</span>احجز موعدك ←</div>
+   </div></div>
+   <div class="legend">
+    <div class="lg-item"><h3><i style="background:var(--rose)"></i>Liquid Glass: واجهة الموقع</h3><ul>
+     <li><b>الناف</b> ومبدّل اللغة: يبقى فوگ المحتوى وانت تنزل، والزجاج يخلي الخلفية تبين من وراه.</li>
+     <li><b>كروت الخدمات والأسعار</b> وكروت الحلاقين.</li>
+     <li><b>شيت الحجز</b> (الخطوات الست) وزر الحجز العائم.</li>
+     <li><b>كارت التواصل</b> والقوائم المنبثقة.</li></ul></div>
+    <div class="lg-item"><h3><i style="background:#fff"></i>3D Real Glass: الهيرو بس</h3><ul>
+     <li>مجسّم زجاج حقيقي واحد بأول شاشة، يكسر الضوء ويتحرك ويّا إصبعك.</li>
+     <li>ما نكرره بمكان ثاني، حتى يبقى مميز وما يثگل الموبايل.</li></ul></div>
+    <div class="lg-item"><h3><i style="background:#3a2a30;border:1px solid #777"></i>بدون زجاج</h3><ul>
+     <li><b>العناوين والنصوص الطويلة</b>: لازم تنقرا بوضوح.</li>
+     <li><b>الخريطة والفوتر</b> والأيقونات الصغيرة.</li>
+     <li><b>زر «احجز» الأساسي</b> داخل الشيت: لون برغندي صلب حتى يكون أوضح شي بالشاشة.</li>
+     <li><b>الانترو</b>: إله ستايله الخاص.</li></ul></div>
+    <button class="toggle" id="mapToggle" type="button">بيّن نوع كل قطعة</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ STYLES ============ -->
+<section class="band sep">
+ <div class="wrap">
+  <div class="chip"><b></b>2 · شكل الزجاج</div>
+  <h2>أربع أشكال للزجاج الواجهي</h2>
+  <p class="lead">نفس الشاشة بأربع أنواع زجاج. الخلفية تتحرك حتى تبين شلون كل زجاج يتعامل وياها. اسحب الدائرة الزجاجية بإصبعك فوگ الكتابة، وحرّك إصبعك على الكروت حتى تشوف اللمعة تلحگك.</p>
+  <div class="styles" id="styles"></div>
+ </div>
+</section>
+
+<!-- ============ 3D ============ -->
+<section class="band sep">
+ <div class="wrap">
+  <div class="chip"><b></b>3 · المجسّم الزجاجي بالهيرو</div>
+  <h2>3D Real Glass: أي مجسّم بأول شاشة؟</h2>
+  <p class="lead">زجاج حقيقي يكسر الضوء ويقلب الكتابة اللي وراه. حرّك إصبعك على الشاشة حتى يلف وياك. الناف فوگه Liquid Glass، حتى تشوف النوعين سوا.</p>
+  <div class="heroes">
+   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="logo"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>1</i>لوگو PRO CUT زجاج</div><p>اللوگو نفسه مجسّم زجاج. أقوى هوية: أول شي يشوفه الزبون هو اسم المحل.</p></div>
+   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="razor"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>2</i>شفرة حلاقة زجاج</div><p>شفرة كلاسيكية شفافة، رمز الحلاقة، والكتابة تنكسر من خلال فتحاتها.</p></div>
+   <div class="opt"><div class="phone"><div class="screen sB"><div class="view" data-obj="scissors"><div class="load">يحمّل…</div></div><div class="hint">حرّك إصبعك</div><div class="hui"></div></div></div><div class="tag"><i>3</i>مقص زجاج يقص</div><p>مقص زجاج يفتح ويسد بهدوء، فيه حركة وحياة أكثر.</p></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">PRO CUT — أمثلة حيّة للزجاج. اختار شكل الزجاج الواجهي (A أو B أو C أو D) والمجسّم (1 أو 2 أو 3).</div></footer>
+
+<script>
+const S=[
+ ['A','sA','زجاج مضبّب (Frosted)','الكلاسيكي: ضباب قوي، الخلفية تختفي تقريباً. نظيف وهادي، بس عادي وموجود بهواية مواقع.',['واضح جداً للقراءة','يشتغل بكل الأجهزة'],['أقل تميّز'],0],
+ ['B','sB','Liquid Glass (ستايل آيفون الجديد)','زجاج صافي تشوف الخلفية من وراه بألوانها، حافة لامعة مثل حافة الكأس، ولمعة تلحق إصبعك. هذا ستايل Apple الجديد.',['فخم وحديث','يشتغل بآيفون وأندرويد','خفيف على الموبايل'],[],1],
+ ['C','sC','زجاج عدسة (يكسر الخلفية)','مثل B بس الحافات تحني الخلفية فعلاً مثل العدسة، وتطلع ألوان قوس قزح خفيفة على الأطراف. أقوى شكل وأقرب لزجاج Apple الحقيقي.',['أقوى تأثير بصري','الكسر حقيقي مو رسمة'],['الكسر يشتغل بكروم وأندرويد؛ على آيفون يطلع مثل B'],0],
+ ['D','sD','زجاج برغندي (لون المحل)','زجاج ملوّن بالبرغندي مثل كأس نبيذ. يربط الواجهة بهوية PRO CUT أكثر.',['مربوط بالهوية','واضح للقراءة'],['أثقل لونياً'],0]
+];
+const LOGO='<svg class="lg"><use href="#pc"/></svg>';
+const nav=`<div class="nav g">${LOGO}<div class="seg g"><span class="on">ع</span><span>EN</span><span>کو</span></div><div class="burger"><i></i></div></div>`;
+const bg=`<div class="bgfx"><div class="stripes"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="rows"><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>BAGHDAD BAGHDAD BAGHDAD BAGHDAD </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div><div>ACADEMY ACADEMY ACADEMY ACADEMY </div><div>PRO CUT PRO CUT PRO CUT PRO CUT </div></div></div>`;
+const screenUI=()=>`${bg}<div class="ui">${nav}
+ <div class="ttl"><small>SERVICES</small><h3>اختار خدمتك</h3></div>
+ <div class="card g"><div><b>قصّة كاملة</b><span>رأس + لحية + غسل + تصفيف</span></div><div class="price">25,000<em>دينار</em></div></div>
+ <div class="card g"><div><b>هايدرافيشل VIP</b><span>7 خطوات عناية بالبشرة</span></div><div class="price">40,000<em>دينار</em></div></div>
+ <div class="sheet g"><div class="handle"></div><div class="steps">2 / 6 <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><h4>اختار الحلاق</h4>
+  <div class="barbers"><div class="bb"><div class="av g">ر</div>روناك</div><div class="bb on"><div class="av g">أ</div>احمد وضاح</div><div class="bb"><div class="av g">غ</div>غدير</div><div class="bb"><div class="av g">س</div>سلوم</div><div class="bb"><div class="av g">ف</div>فضل</div></div>
+  <div class="cta">التالي: اختار اليوم ←</div></div>
+ </div><div class="lens g">اسحبني</div>`;
+document.getElementById('styles').innerHTML=S.map(([L,c,n,d,pro,con,rec])=>`<div class="opt"><div class="phone"><div class="screen ${c}">${screenUI()}</div></div>
+ <div class="tag"><i>${L}</i>${n}${rec?'<span class="rec">ننصح بيه</span>':''}</div><p>${d}</p><div class="pros">${pro.map(x=>`<span>${x}</span>`).join('')}${con.map(x=>`<span class="w">${x}</span>`).join('')}</div></div>`).join('');
+
+/* draggable lens */
+document.querySelectorAll('.lens').forEach(l=>{let sx,sy,ox,oy;l.addEventListener('pointerdown',e=>{l.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=l.offsetLeft;oy=l.offsetTop});
+ l.addEventListener('pointermove',e=>{if(!l.hasPointerCapture(e.pointerId))return;const p=l.parentElement,nx=Math.max(-20,Math.min(p.clientWidth-66,ox+e.clientX-sx)),ny=Math.max(30,Math.min(p.clientHeight-66,oy+e.clientY-sy));l.style.left=nx+'px';l.style.top=ny+'px';if(l.refresh)l.refresh()})});
+/* specular highlight follows finger */
+document.querySelectorAll('.screen').forEach(s=>{const mv=e=>{s.querySelectorAll('.g').forEach(g=>{const b=g.getBoundingClientRect();g.style.setProperty('--hx',((e.clientX-b.left)/b.width*100)+'%');g.style.setProperty('--hy',((e.clientY-b.top)/b.height*100)+'%')})};s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv)});
+/* idle highlight drift */
+let ht=0;const drift=()=>{ht+=.008;document.querySelectorAll('.screen:not(:hover) .g').forEach((g,i)=>{g.style.setProperty('--hx',(50+45*Math.sin(ht+i*.7))+'%');g.style.setProperty('--hy',(10+20*Math.cos(ht*1.3+i))+'%')});requestAnimationFrame(drift)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)drift();
+
+/* map toggle */
+const mt=document.getElementById('mapToggle'),ms=document.getElementById('mapScreen');
+mt.addEventListener('click',()=>{const on=ms.classList.toggle('show');mt.textContent=on?'خفّي العلامات':'بيّن نوع كل قطعة'});
+setTimeout(()=>{if(!ms.classList.contains('show'))mt.click()},2500);
+
+/* real lens refraction (Chromium only) */
+const chromium=!!window.chrome&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&CSS.supports('backdrop-filter','blur(1px)');
+if(chromium){
+ const host=document.getElementById('filters');let n=0;
+ const lensMap=(w,h,r,edge)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r);
+   const ox=Math.max(qx,0),oy=Math.max(qy,0),dist=Math.hypot(ox,oy)+Math.min(Math.max(qx,qy),0)-r;const inside=-dist;let dx=0,dy=0;
+   if(inside>0&&inside<edge){let nx,ny;if(qx>0&&qy>0){const l=Math.hypot(ox,oy)||1;nx=ox/l*Math.sign(px);ny=oy/l*Math.sign(py)}else if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=Math.sign(py)}
+    const k=Math.pow(1-inside/edge,2);dx=-nx*k;dy=-ny*k}
+   const o=(j*w+i)*4;d[o]=128+dx*127;d[o+1]=128+dy*127;d[o+2]=128;d[o+3]=255}
+  x.putImageData(im,0,0);return c.toDataURL()};
+ const apply=g=>{const b=g.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(w<10||h<10)return;const r=Math.min(parseFloat(getComputedStyle(g).borderTopLeftRadius)||0,h/2,w/2),id='rf'+(n++),sc=Math.min(60,Math.max(18,Math.min(w,h)*.5)),edge=Math.min(w,h)*.38;
+  const href=lensMap(w,h,r,edge);
+  host.insertAdjacentHTML('beforeend',`<svg width="0" height="0"><filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+   <feImage href="${href}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+   <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+   <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc*.86}" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+   <feDisplacementMap in="SourceGraphic" in2="m" scale="${sc*.72}" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+   <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+   <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="gg"/>
+   <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="bb"/>
+   <feBlend in="r" in2="gg" mode="screen" result="rg"/><feBlend in="rg" in2="bb" mode="screen"/></filter></svg>`);
+  g.style.setProperty('--rf',`url(#${id})`)};
+ const sc=document.querySelector('.sC');
+ if(sc){const run=()=>{sc.classList.add('refr');sc.querySelectorAll('.g').forEach(apply)};document.fonts.ready.then(()=>requestAnimationFrame(run))}
+} else {
+ const tagC=document.querySelectorAll('.opt .tag')[2];
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
+const VB="5.2 4.4 166.5 141.7",PATH="M56.40 118.30 55.80 118.10 42.20 117.90 40.50 118.10 39.10 119.30 39.00 121.80 39.30 124.40 39.30 127.00 38.60 129.50 37.10 130.90 35.10 131.80 33.50 131.90 33.00 132.30 32.80 132.80 32.80 143.10 32.90 143.50 33.30 143.90 43.40 144.00 45.20 143.80 46.80 143.20 49.00 142.90 50.40 142.10 51.20 141.90 53.00 140.70 54.90 139.00 55.70 138.10 56.80 136.20 57.00 135.60 57.10 133.80 57.90 130.60 57.90 120.60 57.40 119.40ZM118.30 78.10 117.10 79.30 116.90 79.90 116.90 95.20 117.20 96.20 117.80 96.80 118.90 97.10 120.20 97.00 120.60 96.80 125.80 91.70 128.30 90.20 129.30 90.00 131.30 90.00 131.80 90.20 132.30 90.80 132.20 106.80 131.80 108.00 129.60 110.40 129.20 111.10 129.20 111.50 129.80 112.40 131.70 114.40 132.20 115.80 132.10 121.80 132.50 127.80 132.50 131.60 131.80 136.10 131.10 137.20 130.60 138.50 129.00 140.90 129.00 142.50 129.60 143.00 130.50 143.20 154.60 143.00 155.30 142.20 155.40 141.20 153.80 138.30 153.10 137.50 152.90 136.60 152.20 135.60 151.90 133.90 151.90 126.10 151.50 120.00 151.70 117.10 152.10 114.60 154.10 112.50 154.90 111.40 154.70 110.40 152.20 107.70 151.90 106.90 151.90 90.80 152.30 90.20 152.80 90.00 156.20 90.10 158.10 91.10 159.50 92.10 164.80 96.70 165.80 97.10 167.00 97.10 167.60 96.90 168.40 95.70 168.80 93.80 168.80 89.00 168.50 85.40 168.60 80.60 168.10 79.00 167.50 78.20 166.50 77.90 118.90 77.90ZM61.10 78.20 60.20 79.10 60.00 79.90 61.70 82.70 62.10 84.10 62.90 85.80 63.30 103.70 62.90 107.50 61.80 109.30 60.40 111.00 60.30 111.70 62.40 114.20 63.00 115.50 63.00 132.40 63.80 134.80 64.00 136.00 65.10 137.90 66.20 139.20 67.90 140.70 70.20 142.00 71.20 142.20 72.70 142.90 79.30 144.00 95.90 143.90 99.10 143.20 102.10 142.80 103.20 142.20 104.70 141.80 105.40 141.20 106.30 140.90 107.70 139.90 109.90 137.60 110.80 135.90 111.20 134.00 111.80 132.30 112.00 130.80 112.00 123.90 111.80 120.30 112.00 115.00 112.30 114.30 113.90 112.60 114.60 111.40 114.30 110.40 112.30 108.10 112.00 107.40 112.00 99.60 111.60 93.70 111.60 90.50 112.10 85.40 112.80 84.30 114.20 81.30 114.80 80.50 114.90 79.40 114.70 79.00 113.70 78.10 112.40 77.90 91.60 77.90 90.40 78.30 89.80 79.40 90.00 81.00 91.60 83.40 92.90 86.80 92.90 129.70 92.70 130.30 91.30 131.80 88.60 132.70 86.10 132.70 83.60 131.90 82.20 130.60 81.90 129.70 81.70 128.00 82.00 121.20 82.00 107.20 81.80 105.60 82.00 87.40 82.10 86.60 82.80 85.30 83.10 84.00 84.90 81.10 85.20 80.20 85.20 79.20 84.50 78.20 83.50 77.90 68.70 77.90 67.60 78.10 61.90 77.90ZM33.20 78.10 32.80 78.80 32.80 89.20 33.10 89.80 33.50 90.00 34.70 90.20 35.80 90.80 37.10 91.20 37.80 91.80 38.80 93.10 39.00 94.50 39.40 95.60 39.10 100.60 38.90 101.50 38.90 102.20 39.20 102.90 40.10 103.80 40.60 104.00 56.00 104.00 56.70 103.70 57.50 102.60 57.90 101.60 57.90 91.60 57.10 88.60 57.00 86.40 55.90 84.40 55.20 83.50 52.30 80.90 50.70 80.00 49.50 79.70 47.90 78.90 46.10 78.80 44.30 78.30 41.90 78.00 36.00 77.90ZM18.10 76.80 17.00 77.20 16.10 78.50 15.80 80.40 13.00 82.40 11.80 83.70 10.00 86.60 9.80 87.90 8.90 90.30 8.90 107.00 8.60 107.80 6.30 110.80 6.20 111.60 8.60 114.60 8.90 115.40 8.90 132.40 9.70 134.10 10.10 135.70 11.30 137.50 12.60 138.90 14.60 140.20 15.80 141.30 16.00 141.80 16.00 143.30 17.10 144.80 17.50 145.00 25.00 145.10 25.90 144.90 26.40 144.50 26.50 140.60 26.00 140.00 25.30 139.80 23.50 138.80 23.00 138.20 22.90 137.00 23.40 136.30 25.00 135.90 26.00 135.10 26.50 134.00 26.50 132.70 25.90 131.00 23.50 128.40 23.20 127.90 23.10 127.10 23.40 126.40 25.00 124.80 25.50 123.70 25.40 117.90 25.60 115.80 24.70 114.00 23.30 112.50 22.90 111.50 22.90 110.50 23.30 109.60 25.00 107.50 25.80 105.70 25.80 98.80 25.20 97.60 24.00 96.40 23.40 95.50 23.30 94.90 24.20 93.30 26.00 91.40 26.50 90.00 26.50 88.60 25.90 87.30 25.20 86.90 23.90 86.70 23.30 86.10 23.20 85.30 23.40 84.80 24.00 84.20 25.60 83.80 26.00 83.50 26.40 82.80 26.60 78.10 26.40 77.40 25.30 76.80ZM56.60 9.10 54.60 7.90 52.90 7.20 51.30 6.80 36.10 6.80 27.30 6.60 10.60 6.90 9.30 8.00 8.90 8.90 9.00 9.50 9.80 10.90 10.10 12.40 10.60 13.00 10.90 14.00 11.30 34.90 10.80 38.30 8.70 40.80 8.40 41.90 8.90 42.90 10.60 44.90 10.90 45.70 11.30 52.20 11.30 57.90 10.80 65.90 10.00 67.20 9.60 68.60 8.90 69.40 7.90 71.20 7.80 72.80 8.30 73.70 9.00 74.00 15.00 74.10 33.20 74.00 33.70 73.80 34.40 72.90 34.50 72.40 34.30 71.80 32.30 69.30 31.80 68.20 31.10 67.50 30.90 66.60 30.20 65.40 30.00 64.40 30.00 48.80 30.30 48.10 31.30 47.40 32.40 47.10 42.40 47.30 47.60 46.90 49.30 46.10 51.10 45.90 52.50 45.10 53.80 44.70 56.50 43.00 58.50 40.80 59.70 38.20 60.00 37.00 60.00 15.30 59.70 14.10 58.60 11.50 57.70 10.20ZM40.10 20.10 40.80 20.90 41.00 22.90 41.00 32.20 40.70 35.10 39.20 37.00 37.80 37.80 31.40 37.90 30.40 37.60 30.10 37.20 29.90 34.90 30.10 25.40 30.00 20.90 30.30 20.10 31.10 19.70 35.70 19.40 38.10 19.40ZM109.70 8.10 106.50 6.90 97.60 6.40 90.50 6.40 79.70 6.80 63.80 6.80 62.80 7.00 62.20 7.40 61.80 8.40 61.90 10.00 62.70 11.30 63.10 12.90 63.70 13.90 63.90 14.70 63.90 37.60 62.90 39.40 61.20 41.30 61.10 42.00 61.30 42.50 63.50 45.00 63.90 46.00 63.90 65.20 63.10 66.90 62.80 68.00 61.20 70.60 60.50 72.10 60.40 72.90 60.80 73.70 61.40 74.00 62.30 74.10 82.60 74.10 84.80 74.00 85.40 73.80 85.80 73.40 86.00 72.80 85.90 72.10 84.20 69.50 84.00 68.60 83.10 67.20 82.80 64.50 82.70 58.10 83.00 53.60 83.00 47.30 83.20 46.60 83.80 46.10 84.50 46.10 84.90 46.30 85.70 47.20 86.70 48.90 87.00 50.80 87.80 52.50 88.00 54.60 88.80 56.60 88.90 58.00 89.80 60.00 90.00 61.90 90.80 63.30 90.90 65.20 91.30 67.60 90.70 69.70 89.00 72.10 89.00 73.20 89.50 73.80 90.60 74.10 113.60 74.10 114.60 73.90 115.00 73.50 115.00 71.70 114.50 70.90 112.30 68.70 111.80 67.50 111.10 66.50 110.80 65.50 110.10 64.20 109.90 63.10 109.10 61.60 108.90 60.40 108.20 59.40 107.80 57.60 107.10 56.50 106.80 55.10 106.20 54.20 105.90 53.10 105.40 52.40 104.80 50.90 102.80 47.80 100.50 45.70 100.50 45.40 100.80 45.10 102.00 44.80 103.10 44.10 103.70 44.00 106.70 42.10 107.50 41.80 110.50 39.40 112.80 36.70 113.80 34.00 114.00 31.20 113.90 14.70 112.70 11.20 111.70 9.90ZM93.10 20.00 93.70 20.50 93.90 21.20 93.80 33.10 92.10 35.80 89.90 37.60 88.60 38.00 87.20 38.80 84.30 38.80 83.30 37.90 82.80 36.20 82.70 30.60 83.00 26.70 83.00 20.60 83.40 20.00 83.90 19.80 91.50 19.70ZM125.60 7.10 124.80 7.70 123.60 8.10 121.30 9.90 119.10 12.40 118.80 13.40 118.00 14.70 117.10 20.50 117.10 26.10 117.60 32.10 117.40 35.90 116.70 38.40 114.40 41.10 114.40 41.70 114.90 42.50 116.70 44.50 117.40 46.60 117.60 50.20 117.10 56.90 117.10 61.90 117.80 65.40 117.90 66.90 119.20 69.40 120.40 70.90 122.80 72.70 125.60 74.00 127.50 74.20 130.30 75.00 151.10 75.00 154.30 74.30 157.70 73.90 158.90 73.30 160.30 73.00 161.50 72.20 162.40 71.90 163.70 70.90 165.80 68.70 166.90 66.80 167.20 65.00 167.90 63.50 168.00 45.00 168.20 44.50 169.90 42.60 170.70 41.40 170.30 40.30 168.20 37.80 168.00 37.30 168.00 18.30 167.70 16.60 167.20 15.60 167.00 14.30 165.80 12.00 164.60 10.50 161.70 8.20 159.20 7.00 157.30 6.70 155.50 5.90 152.80 5.90 145.90 5.40 140.70 5.40 133.00 5.90 129.80 5.90 127.80 6.70ZM141.40 18.80 145.50 19.00 146.60 19.40 147.70 20.40 147.90 20.80 148.60 23.90 148.60 27.70 148.10 32.30 148.40 44.60 148.10 46.90 148.10 49.90 148.60 54.20 148.50 59.00 147.90 61.30 147.00 62.50 144.70 63.70 143.20 63.90 140.10 63.80 137.40 62.70 136.10 61.00 135.90 58.20 136.10 49.90 136.00 22.30 136.40 20.90 138.20 19.20Z";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+await document.fonts.load('900 100px "Inter Tight"').catch(()=>{});
+document.querySelectorAll('.hui').forEach(h=>h.innerHTML=`<div class="nav g"><svg class="lg"><use href="#pc"/></svg><div class="seg g"><span class="on">ع</span><span>EN</span><span>کو</span></div><div class="burger"><i></i></div></div>
+ <div class="htxt"><h3>حلاقة<br>بمستوى <em>آخر.</em></h3><p>صالون وأكاديمية حلاقة في قلب بغداد.</p><div class="row"><div class="cta">احجز موعدك ←</div><div class="sec g">الخدمات</div></div></div>`);
+
+function backdrop(){const c=document.createElement('canvas');c.width=700;c.height=1400;const x=c.getContext('2d');
+ const g=x.createRadialGradient(350,520,30,350,600,800);g.addColorStop(0,'#82203c');g.addColorStop(.5,'#3d0f1c');g.addColorStop(1,'#12030a');x.fillStyle=g;x.fillRect(0,0,700,1400);
+ x.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<700;i+=46)x.fillRect(i,0,2,1400);
+ x.textAlign='center';x.textBaseline='middle';x.font='900 205px "Inter Tight", Arial Black, sans-serif';x.fillStyle='rgba(246,236,230,.92)';x.fillText('PRO',350,560);x.fillText('CUT',350,750);
+ x.font='800 30px "Inter Tight",sans-serif';x.fillStyle='rgba(246,236,230,.55)';x.fillText('B A R B E R S H O P',350,885);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const glassMat=()=>new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:1.1,ior:1.52,clearcoat:1,clearcoatRoughness:.05,attenuationColor:new THREE.Color('#ffe3ea'),attenuationDistance:9,envMapIntensity:.9,specularIntensity:1,side:THREE.DoubleSide});
+function razor(){const W=4.2,H=2,r=.18,s=new THREE.Shape();
+ s.moveTo(-W/2+r,-H/2);s.lineTo(W/2-r,-H/2);s.absarc(W/2-r,-H/2+r,r,-Math.PI/2,0);s.lineTo(W/2,-.22);s.absarc(W/2,0,.22,-Math.PI/2,Math.PI/2,true);s.lineTo(W/2,H/2-r);
+ s.absarc(W/2-r,H/2-r,r,0,Math.PI/2);s.lineTo(-W/2+r,H/2);s.absarc(-W/2+r,H/2-r,r,Math.PI/2,Math.PI);s.lineTo(-W/2,.22);s.absarc(-W/2,0,.22,Math.PI/2,-Math.PI/2,true);s.lineTo(-W/2,-H/2+r);s.absarc(-W/2+r,-H/2+r,r,Math.PI,Math.PI*1.5);
+ const circ=(cx,rad)=>{const p=new THREE.Path();p.absarc(cx,0,rad,0,Math.PI*2,true);return p};
+ const slot=new THREE.Path();[[-1.05,0],[-.75,-.13],[-.25,-.13],[0,-.3],[.25,-.13],[.75,-.13],[1.05,0],[.75,.13],[.25,.13],[0,.3],[-.25,.13],[-.75,.13],[-1.05,0]].forEach(([a,b],i)=>i?slot.lineTo(a,b):slot.moveTo(a,b));
+ s.holes.push(circ(-1.48,.27),circ(1.48,.27),slot);
+ const g=new THREE.ExtrudeGeometry(s,{depth:.32,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:6,curveSegments:40});g.center();g.scale(.52,.52,.52);return new THREE.Mesh(g,glassMat())}
+function scissors(){const grp=new THREE.Group(),m=glassMat();
+ const blade=()=>{const b=new THREE.Shape();b.moveTo(-.3,.16);b.bezierCurveTo(1,.26,2.4,.16,3.3,0);b.bezierCurveTo(2.4,-.02,1,-.08,-.3,-.18);b.lineTo(-.3,.16);
+  const ring=new THREE.Shape();ring.absarc(-1.45,-.55,.62,0,Math.PI*2);const hole=new THREE.Path();hole.absarc(-1.45,-.55,.4,0,Math.PI*2,true);ring.holes.push(hole);
+  const neck=new THREE.Shape();neck.moveTo(-.3,.16);neck.lineTo(-.3,-.18);neck.quadraticCurveTo(-.7,-.25,-.95,-.2);neck.lineTo(-.9,.05);neck.quadraticCurveTo(-.6,.12,-.3,.16);
+  const o={depth:.16,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:4,curveSegments:36};const g=new THREE.Group();[b,ring,neck].forEach(sh=>{const ge=new THREE.ExtrudeGeometry(sh,o);ge.translate(0,0,-.1);g.add(new THREE.Mesh(ge,m))});return g};
+ const a=blade(),b=blade();b.scale.y=-1;b.position.z=.22;
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.5,32),new THREE.MeshPhysicalMaterial({color:0xe8d0d6,metalness:1,roughness:.2}));pin.rotation.x=Math.PI/2;pin.position.z=.1;
+ grp.add(a,b,pin);grp.position.x=-.5;const outer=new THREE.Group();outer.add(grp);outer.scale.setScalar(.46);outer.userData.anim=t=>{const k=.1+.2*(.5+.5*Math.sin(t*1.4));a.rotation.z=k;b.rotation.z=-k};return outer}
+function logo(){const data=new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}"><path fill="#fff" fill-rule="evenodd" d="${PATH}"/></svg>`);
+ const shapes=[];data.paths.forEach(p=>SVGLoader.createShapes(p).forEach(s=>shapes.push(s)));
+ const g=new THREE.ExtrudeGeometry(shapes,{depth:26,bevelEnabled:true,bevelThickness:3,bevelSize:1.6,bevelSegments:4,curveSegments:6});g.center();g.scale(.0118,-.0118,.0118);g.computeVertexNormals();return new THREE.Mesh(g,glassMat())}
+
+function mount(el){const kind=el.dataset.obj;
+ const r=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;el.prepend(r.domElement);
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#12030a');const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(r),.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,8.6);
+ const bg=new THREE.Mesh(new THREE.PlaneGeometry(4.6,9.2),new THREE.MeshBasicMaterial({map:backdrop()}));bg.position.set(0,.55,-3.2);scene.add(bg);
+ const key=new THREE.DirectionalLight(0xffe6ee,2.2);key.position.set(3,4,5);scene.add(key);const rim=new THREE.PointLight(0xff4d7a,30,20);rim.position.set(-4,-2,2);scene.add(rim);
+ const obj=kind==='razor'?razor():kind==='scissors'?scissors():logo();const holder=new THREE.Group();holder.add(obj);holder.position.y=.75;scene.add(holder);
+ el.querySelector('.load')?.remove();let tx=0,ty=0,cx=0,cy=0;
+ const size=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(el);size();
+ const scr=el.parentElement;const mv=e=>{const b=scr.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5)*2;ty=((e.clientY-b.top)/b.height-.5)*2};scr.addEventListener('pointermove',mv);scr.addEventListener('pointerdown',mv);scr.addEventListener('pointerleave',()=>{tx=ty=0});
+ r.compile(scene,cam);r.render(scene,cam);const clock=new THREE.Clock();
+ const tick=()=>{requestAnimationFrame(tick);const bb=el.getBoundingClientRect();if(!(bb.bottom>0&&bb.top<innerHeight))return;const t=clock.getElapsedTime();cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;const auto=reduce?0:t*.35;
+  holder.rotation.y=Math.sin(auto)*.55+cx*.7;holder.rotation.x=-.25+Math.cos(auto*.8)*.12+cy*.45;holder.position.y=.75+(reduce?0:Math.sin(t*1.1)*.06);if(kind==='razor')holder.rotation.z=Math.sin(auto*.6)*.12;
+  obj.userData.anim&&!reduce&&obj.userData.anim(t);r.render(scene,cam)};tick()}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.m){e.target.dataset.m=1;mount(e.target)}}),{rootMargin:'250px'});
+document.querySelectorAll('.view').forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
