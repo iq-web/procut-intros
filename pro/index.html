@@ -185,6 +185,7 @@ section.s{padding:92px 0 30px;position:relative}
 /* barbers — 3D glass profile cards */
 .brs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 40px;margin:0 -20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .brs::-webkit-scrollbar{display:none}
+html,body,.sbody,.sheet{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sbody::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none;width:0;height:0}
 .pc{flex:0 0 min(84vw,340px);scroll-snap-align:center;position:relative}
 .pc::before{content:"";position:absolute;left:12%;right:12%;top:8%;height:46%;border-radius:50%;background:radial-gradient(closest-side,rgba(217,96,127,.55),rgba(122,32,56,.35) 60%,transparent);filter:blur(28px);z-index:-1}
 .pc .cd{position:relative;border-radius:36px;padding:22px 20px 20px;text-align:center;isolation:isolate;
@@ -357,6 +358,10 @@ footer .soc svg{width:20px;height:20px}
 .tm small{font-size:10px;opacity:.7;margin-inline-start:3px;font-family:var(--f-body)}
 .tm.on{background:var(--cream);color:var(--wine);box-shadow:none}
 .tm:disabled{opacity:.22;cursor:not-allowed}
+.wnote{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:18px;background:linear-gradient(160deg,rgba(241,201,211,.16),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1)}
+.wnote img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:48% 34%;flex:none}
+.wnote b{display:block;font-size:14px}.wnote span{font-size:12.5px;color:var(--mut)}
+#times{transition:opacity .12s}#times.sw{opacity:0}
 .tm.tk{opacity:.32;text-decoration:line-through;text-decoration-thickness:1.5px}
 .times.ld .tm{opacity:.35;pointer-events:none}
 .tlab .ld{display:inline-block;margin-inline-start:8px;color:var(--blush)}
@@ -743,20 +748,24 @@ function slotErr(e){return e&&(/slot_taken/.test(e.msg||'')||(e.code==='23505'&&
 /* ---------- booking (single choice) ---------- */
 var bk={on:false,i:0,sv:null,bar:null,day:null,time:null,dir:1,tk:{},sending:false};
 function hm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
-function resId(){var c=CAT[bk.sv];return c==='hair'?bk.bar:c}
-function loadTaken(key){if(bk.tk[key])return;bk.tk[key]='ld';sb('/rest/v1/rpc/pc_taken_slots',{method:'POST',body:{p_date:key}}).then(function(r){bk.tk[key]=r||[]},function(){bk.tk[key]=[]}).then(function(){if(bk.on&&cur()==='time'&&bk.day&&bk.day.key===key)renderTime()})}
+var WADDAH=35000;function hasBar(){return CAT[bk.sv]==='hair'||bk.bar==='waddah'}
+function resId(){return hasBar()?bk.bar:CAT[bk.sv]}
+var tkAt=0,tkP=null;function loadWeek(force){if(tkP||(!force&&Date.now()-tkAt<20000))return;var DS=days();DS.forEach(function(D){if(!bk.tk[D.key])bk.tk[D.key]='ld'});
+ tkP=sb('/rest/v1/rpc/pc_taken_week',{method:'POST',body:{p_from:DS[0].key,p_to:DS[DS.length-1].key}}).then(function(r){var m={};DS.forEach(function(D){m[D.key]=[]});(r||[]).forEach(function(x){(m[x.date]=m[x.date]||[]).push(x)});bk.tk=m;tkAt=Date.now()},function(){DS.forEach(function(D){if(bk.tk[D.key]==='ld')bk.tk[D.key]=[]})})
+  .then(function(){tkP=null;if(bk.on&&cur()==='time')renderTime()})}
+function loadTaken(key){if(!bk.tk[key])loadWeek(true)}
 function isTaken(m){var r=bk.tk[bk.day.key];if(!r||r==='ld')return false;var t=hm(m),b=resId(),at=r.filter(function(x){return x.time===t});
  if(b!=='skin'&&b!=='nails'&&at.filter(function(x){return x.barber!=='skin'&&x.barber!=='nails'}).length>=BAR.length)return true;
  return b!=='any'&&at.some(function(x){return x.barber===b})}
 var sheet=$('#bk');
 var TITLE={svc:'اختر الخدمة',bar:'اختر حلاقك',time:'اختر اليوم والوقت',info:'بياناتك',rev:'راجع حجزك',done:'تم'};
-function flow(){var f=['svc'];if(!bk.sv||CAT[bk.sv]==='hair')f.push('bar');return f.concat(['time','info','rev'])}
+function flow(){var f=['svc'];if(!bk.sv||hasBar())f.push('bar');return f.concat(['time','info','rev'])}
 function cur(){return bk.i>=flow().length?'done':flow()[bk.i]}
-function price(){if(!bk.sv)return 0;var s=SV[bk.sv];return s.vip&&bk.bar==='waddah'?s.vip:s.p}
-function openBk(o){o=o||{};if(o.sv){bk.sv=o.sv;if(CAT[o.sv]!=='hair')bk.bar=null}if(o.bar){bk.bar=o.bar}
+function price(){if(!bk.sv)return 0;return bk.bar==='waddah'?WADDAH:SV[bk.sv].p}
+function openBk(o){o=o||{};if(o.sv){bk.sv=o.sv;if(CAT[o.sv]!=='hair'&&bk.bar!=='waddah')bk.bar=null}if(o.bar){bk.bar=o.bar}
  bk.i=o.sv?1:0;
- bk.dir=1;bk.on=true;sheet.classList.add('on');lockPage(true);dock.classList.remove('on');render();try{history.pushState({bk:1},'')}catch(e){}}
-function resetBk(){bk.sv=null;bk.bar=null;bk.day=null;bk.time=null;bk.tk={};$('#fName').value='';$('#fPhone').value='';$('#fNote').value=''}
+ bk.dir=1;bk.on=true;loadWeek(true);sheet.classList.add('on');lockPage(true);dock.classList.remove('on');render();try{history.pushState({bk:1},'')}catch(e){}}
+function resetBk(){bk.sv=null;bk.bar=null;bk.day=null;bk.time=null;bk.tk={};tkAt=0;$('#fName').value='';$('#fPhone').value='';$('#fNote').value=''}
 function closeBk(fromPop){if(!bk.on)return;bk.on=false;sheet.classList.remove('on');lockPage(false);if(cur()==='done')resetBk();onScroll();if(!fromPop&&history.state&&history.state.bk)history.back()}
 addEventListener('popstate',function(){if(bk.on)closeBk(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.on)closeBk()});
@@ -770,11 +779,11 @@ function render(){var f=flow(),c=cur(),n=f.length;$('#bkT').textContent=TITLE[c]
  $$('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.p===c);p.classList.toggle('back',bk.dir<0)});
  $('#err').textContent='';$('#sft').style.display=c==='done'?'none':'';$('#bkBack').style.visibility=bk.i===0?'hidden':'visible';
  $('#bkNext').disabled=false;$('#bkNext').innerHTML=c==='rev'?'ثبّت الحجز<svg class="ar"><use href="#arw"/></svg>':'التالي<svg class="ar"><use href="#arw"/></svg>';setTot();
- if(c==='svc')$('#pSvc').innerHTML=CATS.map(function(g){return '<div class="grp"><b>'+g.t+'</b>'+g.it.map(function(i){var on=bk.sv===i.id;return '<button type="button" class="opt'+(on?' on':'')+'" data-o="'+i.id+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="p">'+(i.vip?'من ':'')+fmt(i.p)+'</span></button>'}).join('')+'</div>'}).join('');
+ if(c==='svc')$('#pSvc').innerHTML=(bk.bar==='waddah'?'<div class="wnote"><img src="img/waddah.jpg" alt=""><span><b>حجزك ويه احمد وضاح</b>كل الخدمات بسعر ثابت '+fmt(WADDAH)+' د.ع</span></div>':'')+CATS.map(function(g){return '<div class="grp"><b>'+g.t+'</b>'+g.it.map(function(i){var on=bk.sv===i.id;return '<button type="button" class="opt'+(on?' on':'')+'" data-o="'+i.id+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="p">'+(bk.bar==='waddah'?fmt(WADDAH):(i.vip?'من ':'')+fmt(i.p))+'</span></button>'}).join('')+'</div>'}).join('');
  if(c==='bar'){var s=bk.sv&&SV[bk.sv];$('#pBar').innerHTML='<button type="button" class="opt'+(bk.bar==='any'?' on':'')+'" data-b="any" role="radio"><span class="av any"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></svg></span><span class="tx"><span class="n">أول حلاق متاح</span><span class="d">نختار لك الأقرب وقتاً</span></span>'+(s?'<span class="p">'+fmt(s.p)+'</span>':'')+'<span class="rd"></span></button>'+
-  BAR.map(function(b){var on=bk.bar===b.id,p=s?(s.vip&&b.id==='waddah'?s.vip:s.p):0;return '<button type="button" class="opt'+(on?' on':'')+'" data-b="'+b.id+'" role="radio" aria-checked="'+on+'"><span class="av"><img src="img/'+b.id+'.jpg" alt=""></span><span class="tx"><span class="n">'+b.n+'</span><span class="d">'+b.y+' سنة خبرة · '+b.r+'</span></span>'+(p?'<span class="p">'+fmt(p)+'</span>':'')+'<span class="rd"></span></button>'}).join('')}
+  BAR.map(function(b){var on=bk.bar===b.id,p=s?(b.id==='waddah'?WADDAH:s.p):b.id==='waddah'?WADDAH:0;return '<button type="button" class="opt'+(on?' on':'')+'" data-b="'+b.id+'" role="radio" aria-checked="'+on+'"><span class="av"><img src="img/'+b.id+'.jpg" alt=""></span><span class="tx"><span class="n">'+b.n+'</span><span class="d">'+b.y+' سنة خبرة · '+b.r+'</span></span>'+(p?'<span class="p">'+fmt(p)+'</span>':'')+'<span class="rd"></span></button>'}).join('')}
  if(c==='time')renderTime();
- if(c==='rev'){var D=bk.day,rows=[['الخدمة',SV[bk.sv].n]];if(CAT[bk.sv]==='hair')rows.push(['الحلاق',bk.bar==='any'?'أول حلاق متاح':BAR[BI[bk.bar]].n]);
+ if(c==='rev'){var D=bk.day,rows=[['الخدمة',SV[bk.sv].n]];if(hasBar())rows.push(['الحلاق',bk.bar==='any'?'أول حلاق متاح':BAR[BI[bk.bar]].n]);
   rows.push(['اليوم',D.i<2?dlabel(D)+' · '+WD[D.w]:WD[D.w]],['الوقت',tlabel(bk.time)+' مساءً'],['الاسم',$('#fName').value.trim()],['الموبايل',normPhone($('#fPhone').value)]);if($('#fNote').value.trim())rows.push(['ملاحظة',$('#fNote').value.trim()]);rows.push(['السعر',fmt(price())+' د.ع']);
   $('#sum').innerHTML=rows.map(function(r,i){return '<div'+(i===rows.length-1?' class="tot"':'')+'><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')}
  $('#sbody').scrollTop=0;}
@@ -789,19 +798,19 @@ function renderTime(){var DS=days(),k=bk.day&&bk.day.key;bk.day=DS.filter(functi
  $('#times').innerHTML=slots().map(function(m){var en=bk.day.ok.indexOf(m)>=0,tk=en&&isTaken(m),on=bk.time===m;return '<button type="button" class="tm'+(on?' on':'')+(tk?' tk':'')+'" data-tm="'+m+'"'+(en&&!tk?'':' disabled')+(tk?' aria-label="'+tlabel(m)+' محجوز"':'')+'>'+tlabel(m)+'<small>م</small></button>'}).join('');
  var d=$('#days .day.on');d&&d.scrollIntoView({block:'nearest',inline:'nearest'})}
 $('#sbody').addEventListener('click',function(e){
- var o=e.target.closest('[data-o]');if(o){bk.sv=o.dataset.o;if(CAT[bk.sv]!=='hair')bk.bar=null;$$('#pSvc .opt').forEach(function(x){x.classList.toggle('on',x===o);x.setAttribute('aria-checked',x===o)});setTot();setTimeout(function(){if(cur()==='svc')step(1)},280);return}
+ var o=e.target.closest('[data-o]');if(o){bk.sv=o.dataset.o;if(CAT[bk.sv]!=='hair'&&bk.bar!=='waddah')bk.bar=null;$$('#pSvc .opt').forEach(function(x){x.classList.toggle('on',x===o);x.setAttribute('aria-checked',x===o)});setTot();setTimeout(function(){if(cur()==='svc')step(1)},280);return}
  var b=e.target.closest('[data-b]');if(b){bk.bar=b.dataset.b;$$('#pBar .opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});setTot();setTimeout(function(){if(cur()==='bar')step(1)},280);return}
- var d=e.target.closest('[data-day]');if(d){bk.day={key:d.dataset.day};renderTime();$('#err').textContent='';return}
+ var d=e.target.closest('[data-day]');if(d){if(bk.day&&bk.day.key===d.dataset.day)return;bk.day={key:d.dataset.day};$$('#days .day').forEach(function(x){x.classList.toggle('on',x===d)});var tg=$('#times');tg.classList.add('sw');requestAnimationFrame(function(){renderTime();requestAnimationFrame(function(){tg.classList.remove('sw')})});$('#err').textContent='';return}
  var m=e.target.closest('[data-tm]');if(m&&!m.disabled){bk.time=+m.dataset.tm;$$('#times .tm').forEach(function(x){x.classList.toggle('on',x===m)});$('#err').textContent=''}});
 function valid(c){if(c==='svc'&&!bk.sv)return 'اختر خدمة للمتابعة';if(c==='bar'&&!bk.bar)return 'اختر حلاقاً، أو أول حلاق متاح';if(c==='time'&&bk.day&&bk.tk[bk.day.key]==='ld')return 'لحظة، نشوف المواعيد المحجوزة…';if(c==='time'&&(!bk.day||bk.time==null))return 'اختر اليوم والوقت';if(c==='info'){if($('#fName').value.trim().length<2){$('#fName').classList.add('bad');$('#fName').focus();return 'اكتب اسمك لنؤكّد الحجز'}if(!normPhone($('#fPhone').value)){$('#fPhone').classList.add('bad');$('#fPhone').focus();return 'اكتب رقم موبايل عراقي صحيح، مثل 07701234567'}}return ''}
-function step(d){if(bk.sending)return;if(d>0){var e=valid(cur());if(e){$('#err').textContent=e;return}}bk.dir=d;bk.i=Math.max(0,bk.i+d);if(cur()==='time')bk.tk={};render()}
+function step(d){if(bk.sending)return;if(d>0){var e=valid(cur());if(e){$('#err').textContent=e;return}}bk.dir=d;bk.i=Math.max(0,bk.i+d);if(cur()==='time')loadWeek();render()}
 $('#fPhone').addEventListener('input',function(){this.classList.remove('bad');$('#err').textContent=''});
 $('#fPhone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();step(1)}});
 $('#fName').addEventListener('input',function(){this.classList.remove('bad');$('#err').textContent=''});
 $('#fName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#fPhone').focus()}});
 $('#bkBack').addEventListener('click',function(){step(-1)});
 $('#bkNext').addEventListener('click',function(){if(cur()==='rev'){send();return}step(1)});
-function send(){if(bk.sending)return;var D=bk.day,nm=$('#fName').value.trim(),ph=normPhone($('#fPhone').value),n=$('#fNote').value.trim(),bn=CAT[bk.sv]==='hair'?(bk.bar==='any'?'أول حلاق متاح':BAR[BI[bk.bar]].n):'';
+function send(){if(bk.sending)return;var D=bk.day,nm=$('#fName').value.trim(),ph=normPhone($('#fPhone').value),n=$('#fNote').value.trim(),bn=hasBar()?(bk.bar==='any'?'أول حلاق متاح':BAR[BI[bk.bar]].n):'';
  var row={id:newCode(),type:'booking',name:nm,phone:ph,services:[bk.sv],barber:resId(),date:D.key,time:hm(bk.time),total:price(),status:'new'};if(n)row.note=n;
  bk.sending=true;var nb=$('#bkNext');nb.disabled=true;nb.textContent='نثبّت موعدك…';$('#err').textContent='';
  var done=function(saved){bk.sending=false;var L=['مرحباً PRO CUT','حجز جديد'+(saved?' رقم '+row.id:'')+':','• الخدمة: '+SV[bk.sv].n];if(bn)L.push('• الحلاق: '+bn);
@@ -811,7 +820,7 @@ function send(){if(bk.sending)return;var D=bk.day,nm=$('#fName').value.trim(),ph
   $('#dnH').textContent='بانتظارك يا '+nm.split(' ')[0];$('#dnP').textContent=saved?'موعدك انحفظ بجدول الصالون. احتفظ برقم الحجز، وإذا تحب دزّ التفاصيل على واتساب.':'ما گدرنا نوصل للجدول هسه. دز الحجز على واتساب حتى نثبّته إلك.';
   bk.dir=1;bk.i=flow().length;render();playDone()};
  saveRow(row).then(function(){done(true)},function(e){bk.sending=false;
-  if(slotErr(e)){bk.tk={};bk.time=null;bk.dir=-1;bk.i=flow().indexOf('time');render();$('#err').textContent='هذا الوقت انحجز قبل شوية، اختر وقت ثاني.';return}
+  if(slotErr(e)){bk.tk={};tkAt=0;loadWeek(true);bk.time=null;bk.dir=-1;bk.i=flow().indexOf('time');render();$('#err').textContent='هذا الوقت انحجز قبل شوية، اختر وقت ثاني.';return}
   if(e&&e.status&&e.status<500&&e.status!==401&&e.status!==404){nb.disabled=false;nb.innerHTML='ثبّت الحجز<svg class="ar"><use href="#arw"/></svg>';$('#err').textContent='صار خطأ بالبيانات، راجعها وجرّب مرة ثانية.';return}
   done(false)})}
 (function(){var sh=$('.sheet'),y0=null,dy=0;sh.addEventListener('touchstart',function(e){if($('#sbody').scrollTop>0&&!e.target.closest('.grab,.shd'))return;if(e.target.closest('.days,input,textarea'))return;y0=e.touches[0].clientY;dy=0},{passive:true});
