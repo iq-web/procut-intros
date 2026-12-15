@@ -361,7 +361,8 @@ footer .soc svg{width:20px;height:20px}
 .tm:disabled{opacity:.22;cursor:not-allowed}
 .wnote{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:18px;background:linear-gradient(160deg,rgba(241,201,211,.16),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1)}
 .wnote img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:48% 34%;flex:none}
-.wnote b{display:block;font-size:14px}.wnote span{font-size:12.5px;color:var(--mut)}
+.wnote b{display:block;font-size:14px;color:var(--txt)}.wnote span{flex:1;font-size:12.5px;color:var(--mut)}
+.wchg{flex:none;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--cream);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08)}
 #times{transition:opacity .12s}#times.sw{opacity:0}
 .tm.tk{opacity:.32;text-decoration:line-through;text-decoration-thickness:1.5px}
 .times.ld .tm{opacity:.35;pointer-events:none}
@@ -760,13 +761,15 @@ function isTaken(m){var r=bk.tk[bk.day.key];if(!r||r==='ld')return false;var t=h
  return b!=='any'&&at.some(function(x){return x.barber===b})}
 var sheet=$('#bk');
 var TITLE={svc:'اختر الخدمة',bar:'اختر حلاقك',time:'اختر اليوم والوقت',info:'بياناتك',rev:'راجع حجزك',done:'تم'};
-function flow(){var f=['svc'];if(!bk.sv||hasBar())f.push('bar');return f.concat(['time','info','rev'])}
+function barNote(){var b=bk.bar&&bk.bar!=='any'&&BAR.filter(function(x){return x.id===bk.bar})[0];if(!b)return '';var w=b.id==='waddah';if(!bk.fix&&!w)return '';return '<div class="wnote"><img src="img/'+b.id+'.jpg" alt="" style="object-position:'+(b.op||'50% 30%')+'"><span><b>حجزك ويه '+b.n+'</b>'+(w?'كل الخدمات بسعر ثابت '+fmt(WADDAH)+' د.ع':'اختر الخدمة وبعدها الوقت مباشرة')+'</span>'+(bk.fix?'<button type="button" class="wchg" data-unfix>تغيير</button>':'')+'</div>'}
+function renderSteps(){var f=flow();$('#steps').innerHTML=f.map(function(_,i){return '<i class="'+(i<=bk.i?'on':'')+'"></i>'}).join('');$('#bkS').textContent='STEP '+(bk.i+1)+' / '+f.length}
+function flow(){var f=['svc'];if((!bk.sv||hasBar())&&!(bk.fix&&bk.bar&&bk.bar!=='any'))f.push('bar');return f.concat(['time','info','rev'])}
 function cur(){return bk.i>=flow().length?'done':flow()[bk.i]}
 function price(){if(!bk.sv)return 0;return bk.bar==='waddah'?WADDAH:SV[bk.sv].p}
-function openBk(o){o=o||{};if(o.sv){bk.sv=o.sv;if(CAT[o.sv]!=='hair'&&bk.bar!=='waddah')bk.bar=null}if(o.bar){bk.bar=o.bar}
+function openBk(o){o=o||{};bk.fix=!!o.bar;if(o.sv){bk.sv=o.sv;if(CAT[o.sv]!=='hair'&&bk.bar!=='waddah')bk.bar=null}if(o.bar){bk.bar=o.bar}
  bk.i=o.sv?1:0;
  bk.dir=1;bk.on=true;loadWeek(true);sheet.classList.add('on');lockPage(true);dock.classList.remove('on');render();try{history.pushState({bk:1},'')}catch(e){}}
-function resetBk(){bk.sv=null;bk.bar=null;bk.day=null;bk.time=null;bk.tk={};tkAt=0;$('#fName').value='';$('#fPhone').value='';$('#fNote').value=''}
+function resetBk(){bk.sv=null;bk.bar=null;bk.fix=false;bk.day=null;bk.time=null;bk.tk={};tkAt=0;$('#fName').value='';$('#fPhone').value='';$('#fNote').value=''}
 function closeBk(fromPop){if(!bk.on)return;bk.on=false;sheet.classList.remove('on');lockPage(false);if(cur()==='done')resetBk();onScroll();if(!fromPop&&history.state&&history.state.bk)history.back()}
 addEventListener('popstate',function(){if(bk.on)closeBk(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.on)closeBk()});
@@ -780,7 +783,7 @@ function render(){var f=flow(),c=cur(),n=f.length;$('#bkT').textContent=TITLE[c]
  $$('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.p===c);p.classList.toggle('back',bk.dir<0)});
  $('#err').textContent='';$('#sft').style.display=c==='done'?'none':'';$('#bkBack').style.visibility=bk.i===0?'hidden':'visible';
  $('#bkNext').disabled=false;$('#bkNext').innerHTML=c==='rev'?'ثبّت الحجز<svg class="ar"><use href="#arw"/></svg>':'التالي<svg class="ar"><use href="#arw"/></svg>';setTot();
- if(c==='svc')$('#pSvc').innerHTML=(bk.bar==='waddah'?'<div class="wnote"><img src="img/waddah.jpg" alt=""><span><b>حجزك ويه احمد وضاح</b>كل الخدمات بسعر ثابت '+fmt(WADDAH)+' د.ع</span></div>':'')+CATS.map(function(g){return '<div class="grp"><b>'+g.t+'</b>'+g.it.map(function(i){var on=bk.sv===i.id;return '<button type="button" class="opt'+(on?' on':'')+'" data-o="'+i.id+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="p">'+(bk.bar==='waddah'?fmt(WADDAH):(i.vip?'من ':'')+fmt(i.p))+'</span></button>'}).join('')+'</div>'}).join('');
+ if(c==='svc')$('#pSvc').innerHTML=barNote()+CATS.map(function(g){return '<div class="grp"><b>'+g.t+'</b>'+g.it.map(function(i){var on=bk.sv===i.id;return '<button type="button" class="opt'+(on?' on':'')+'" data-o="'+i.id+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="p">'+(bk.bar==='waddah'?fmt(WADDAH):(i.vip?'من ':'')+fmt(i.p))+'</span></button>'}).join('')+'</div>'}).join('');
  if(c==='bar'){var s=bk.sv&&SV[bk.sv];$('#pBar').innerHTML='<button type="button" class="opt'+(bk.bar==='any'?' on':'')+'" data-b="any" role="radio"><span class="av any"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></svg></span><span class="tx"><span class="n">أول حلاق متاح</span><span class="d">نختار لك الأقرب وقتاً</span></span>'+(s?'<span class="p">'+fmt(s.p)+'</span>':'')+'<span class="rd"></span></button>'+
   BAR.map(function(b){var on=bk.bar===b.id,p=s?(b.id==='waddah'?WADDAH:s.p):b.id==='waddah'?WADDAH:0;return '<button type="button" class="opt'+(on?' on':'')+'" data-b="'+b.id+'" role="radio" aria-checked="'+on+'"><span class="av"><img src="img/'+b.id+'.jpg" alt=""></span><span class="tx"><span class="n">'+b.n+'</span><span class="d">'+b.y+' سنة خبرة · '+b.r+'</span></span>'+(p?'<span class="p">'+fmt(p)+'</span>':'')+'<span class="rd"></span></button>'}).join('')}
  if(c==='time')renderTime();
@@ -799,7 +802,8 @@ function renderTime(){var DS=days(),k=bk.day&&bk.day.key;bk.day=DS.filter(functi
  $('#times').innerHTML=slots().map(function(m){var en=bk.day.ok.indexOf(m)>=0,tk=en&&isTaken(m),on=bk.time===m;return '<button type="button" class="tm'+(on?' on':'')+(tk?' tk':'')+'" data-tm="'+m+'"'+(en&&!tk?'':' disabled')+(tk?' aria-label="'+tlabel(m)+' محجوز"':'')+'>'+tlabel(m)+'<small>م</small></button>'}).join('');
  var d=$('#days .day.on');d&&d.scrollIntoView({block:'nearest',inline:'nearest'})}
 $('#sbody').addEventListener('click',function(e){
- var o=e.target.closest('[data-o]');if(o){bk.sv=o.dataset.o;if(CAT[bk.sv]!=='hair'&&bk.bar!=='waddah')bk.bar=null;$$('#pSvc .opt').forEach(function(x){x.classList.toggle('on',x===o);x.setAttribute('aria-checked',x===o)});setTot();setTimeout(function(){if(cur()==='svc')step(1)},280);return}
+ var o=e.target.closest('[data-o]');if(o){bk.sv=o.dataset.o;if(CAT[bk.sv]!=='hair'&&bk.bar!=='waddah'){bk.bar=null;bk.fix=false}renderSteps();$$('#pSvc .opt').forEach(function(x){x.classList.toggle('on',x===o);x.setAttribute('aria-checked',x===o)});setTot();setTimeout(function(){if(cur()==='svc')step(1)},280);return}
+ if(e.target.closest('[data-unfix]')){bk.fix=false;bk.bar=null;render();return}
  var b=e.target.closest('[data-b]');if(b){bk.bar=b.dataset.b;$$('#pBar .opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});setTot();setTimeout(function(){if(cur()==='bar')step(1)},280);return}
  var d=e.target.closest('[data-day]');if(d){if(bk.day&&bk.day.key===d.dataset.day)return;bk.day={key:d.dataset.day};$$('#days .day').forEach(function(x){x.classList.toggle('on',x===d)});var tg=$('#times');tg.classList.add('sw');requestAnimationFrame(function(){renderTime();requestAnimationFrame(function(){tg.classList.remove('sw')})});$('#err').textContent='';return}
  var m=e.target.closest('[data-tm]');if(m&&!m.disabled){bk.time=+m.dataset.tm;$$('#times .tm').forEach(function(x){x.classList.toggle('on',x===m)});$('#err').textContent=''}});
