@@ -796,7 +796,7 @@ function playDone(){var d=$('#done');d.classList.remove('play');void d.offsetWid
 
 
 /* ---------- academy seat reservation ---------- */
-var SEAT={dep:0,payLink:''}; /* dep: deposit in IQD (0 = confirmed on WhatsApp). payLink: card payment page, once a gateway exists */
+var SEAT={dep:50000,payLink:''}; /* dep: deposit in IQD (0 = confirmed on WhatsApp). payLink: card payment page, once a gateway exists */
 (function(){var m=$('#seat'),pay='cash',on=false;
  $('#stDep').textContent=SEAT.dep?SEAT.dep.toLocaleString('en-US')+' د.ع':'يتأكد مبلغه وياك على الواتساب';
  function open(){on=true;$('#stForm').hidden=false;$('#stDone').hidden=true;$('#stFt').hidden=false;$('#stErr').textContent='';m.classList.add('on');H.classList.add('lock');dock.classList.remove('on');try{history.pushState({st:1},'')}catch(e){}}
@@ -905,7 +905,7 @@ function logoMesh(){const data=new SVGLoader().parse(`<svg xmlns="http://www.w3.
 function backdrop(aspect,ly,lx){const w=2048,h=Math.min(4096,Math.round(w/aspect)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),cy=h*ly,cx=w*lx,R=Math.max(w,h);
  const g=x.createRadialGradient(cx,cy,20,cx,cy,R*.75);g.addColorStop(0,'#7e2039');g.addColorStop(.35,'#3f0e1c');g.addColorStop(1,'#0b0206');x.fillStyle=g;x.fillRect(0,0,w,h);
  x.fillStyle='rgba(255,255,255,.05)';const st=w/18;for(let i=st/2;i<w;i+=st)x.fillRect(i,0,1.5,h);
- x.textAlign='center';x.textBaseline='middle';const fs=Math.min(w*.125*(lx===.5?1:.62),h*.11);x.font=`900 ${fs}px "Inter Tight", Arial Black, sans-serif`;x.fillStyle='rgba(247,240,236,.15)';x.fillText('BARBERSHOP',cx,cy-fs*.55);x.fillText('& ACADEMY',cx,cy+fs*.55);
+ /* backdrop text removed */
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function startHero(){if(heroOn)return;heroOn=true;const el=document.getElementById('hero3d');if(!gl2){document.body.classList.add('go');return}
  let r;try{r=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){return}
