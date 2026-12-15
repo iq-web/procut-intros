@@ -86,7 +86,6 @@ button{cursor:pointer;border:0;background:none}
   <label class="fl"><b>كلمة المرور</b><input id="lP" type="password" dir="ltr" autocomplete="current-password" required></label>
   <button class="pri" id="lGo" type="submit">دخول</button>
   <p class="msg" id="lMsg" role="alert"></p>
-  <button class="sw" id="lSw" type="button">أول مرة؟ سوّي حسابك</button>
  </form>
 </section>
 
@@ -126,15 +125,11 @@ function fresh(){var s=ses();if(!s)return Promise.reject(new Error('no session')
 function api(path,o){o=o||{};o.auth=true;return fresh().then(function(){return req(path,o)})}
 
 function showLogin(m){clearInterval(timer);$('#vApp').hidden=true;$('#vLogin').hidden=false;$('#lMsg').textContent=m||''}
-var su=false;$('#lSw').addEventListener('click',function(){su=!su;$('#lGo').textContent=su?'سوّي الحساب':'دخول';this.textContent=su?'عندك حساب؟ سجّل دخول':'أول مرة؟ سوّي حسابك';$('#lP').autocomplete=su?'new-password':'current-password';$('#lMsg').textContent='';$('#lMsg').className='msg'});
+var su=false;
 function say(m,ok){$('#lMsg').textContent=m;$('#lMsg').className='msg'+(ok?' ok':'')}
-$('#fLogin').addEventListener('submit',function(e){e.preventDefault();if(su){signup();return}var b=$('#lGo');b.disabled=true;b.textContent='لحظة…';$('#lMsg').textContent='';
+$('#fLogin').addEventListener('submit',function(e){e.preventDefault();var b=$('#lGo');b.disabled=true;b.textContent='لحظة…';$('#lMsg').textContent='';
  req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#lE').value.trim(),password:$('#lP').value}}).then(function(j){setSes(j);$('#lP').value='';return enter()})
  .catch(function(err){var m=err&&err.j&&(err.j.error_code||err.j.msg||err.j.error_description||'');showLogin(/not.confirmed/i.test(m)?'لازم تأكد إيميلك أول: افتح رسالة التأكيد اللي وصلتك واضغط الرابط.':err&&err.status===400?'الإيميل أو كلمة المرور غلط.':'ما گدرنا نتصل، تأكد من الإنترنت.')}).then(function(){b.disabled=false;b.textContent='دخول'})});
-function signup(){var b=$('#lGo'),em=$('#lE').value.trim().toLowerCase(),pw=$('#lP').value;if(pw.length<8){say('كلمة المرور لازم تكون 8 حروف أو أكثر.');return}b.disabled=true;b.textContent='لحظة…';say('');
- req('/auth/v1/signup?redirect_to='+encodeURIComponent(location.href.split('#')[0].split('?')[0]),{method:'POST',body:{email:em,password:pw}}).then(function(j){
-  if(j&&j.access_token){setSes(j);return enter()}say('انسوى الحساب. وصلتك رسالة على '+em+'، افتحها واضغط رابط التأكيد، وبعدين ارجع هنا وسجّل دخول.',true);$('#lSw').click();say('انسوى الحساب. وصلتك رسالة على '+em+'، افتحها واضغط رابط التأكيد، وبعدين ارجع هنا وسجّل دخول.',true)})
- .catch(function(err){var m=err&&err.j&&(err.j.msg||err.j.message||'')||'';say(/registered|exists/i.test(m)?'هذا الإيميل عنده حساب، سجّل دخول بيه.':/password/i.test(m)?'كلمة المرور ضعيفة، اختار وحدة أقوى.':'ما گدرنا نسوي الحساب، جرّب مرة ثانية.')}).then(function(){b.disabled=false;b.textContent=su?'سوّي الحساب':'دخول'})}
 $('#bOut').addEventListener('click',function(){var s=ses();if(s)req('/auth/v1/logout',{method:'POST',auth:true}).catch(function(){});setSes(null);showLogin()});
 
 function enter(){return api('/rest/v1/rpc/pc_am_admin',{method:'POST',body:{}}).then(function(r){
