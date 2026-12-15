@@ -242,11 +242,13 @@ section.s{padding:92px 0 30px;position:relative}
 .comb{margin-top:26px}
 .cb{height:12px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(241,201,211,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .ct{display:flex;gap:3px;padding:0 2px}
-.ct i{flex:1;height:34px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,rgba(241,201,211,.5),rgba(241,201,211,.08));transform-origin:top;transform:scaleY(.15);opacity:.35;transition:transform .7s var(--spring),opacity .5s;transition-delay:calc(var(--k)*22ms + .2s)}
-.ct i:nth-child(5n){height:42px}
-.acv.in .ct i{transform:none;opacity:1}
-.ct i:last-child{background:linear-gradient(180deg,#fff,var(--rose));box-shadow:0 0 14px rgba(217,96,127,.7)}
-.cl{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--dim);font-weight:600}
+.ct i{flex:1;height:40px;border-radius:0 0 4px 4px;background:rgba(255,255,255,.09);transform-origin:top;transform:scaleY(.35);transition:transform .45s var(--spring),background .35s,box-shadow .35s;transition-delay:calc(var(--k)*35ms + .15s)}
+.ct i:nth-child(5n){height:52px}
+.acv.in .ct i{transform:none;background:linear-gradient(180deg,#fff 0%,#f1c9d3 45%,#d9607f 100%);box-shadow:0 4px 10px -4px rgba(217,96,127,.8)}
+.acv.in .ct i:last-child{box-shadow:0 0 18px 2px rgba(255,170,195,.9)}
+.cl{display:flex;justify-content:space-between;margin-top:12px}
+.cl span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cl span:last-child{color:#3a0f1c;background:linear-gradient(180deg,#fff,#f1c9d3);box-shadow:0 0 18px -4px rgba(241,201,211,.8)}
 .mnt{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .mnt img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:48% 30%;box-shadow:0 0 0 2px rgba(241,201,211,.5)}
 .mnt b{display:block;font-size:14.5px;font-weight:700}
@@ -302,7 +304,7 @@ footer .soc svg{width:20px;height:20px}
 /* ===== booking sheet ===== */
 .bk{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s .6s}
 .bk.on{visibility:visible;transition:none}
-.bk .dim{position:absolute;inset:0;background:rgba(5,1,3,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s}
+.bk .dim{position:absolute;inset:0;touch-action:none;background:rgba(5,1,3,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s}
 .bk.on .dim{opacity:1}
 .sheet{position:absolute;inset-inline:0;bottom:0;margin-inline:auto;width:min(560px,100%);height:min(92svh,860px);border-radius:32px 32px 0 0;display:flex;flex-direction:column;overflow:hidden;
  background:linear-gradient(180deg,rgba(64,16,31,.94),rgba(20,4,10,.97));-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
@@ -320,7 +322,7 @@ footer .soc svg{width:20px;height:20px}
 .steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
 .steps i::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--rose),var(--blush));transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
 .steps i.on::after{transform:none}
-.sbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px;position:relative}
+.sbody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 18px 20px;position:relative}
 .pane{display:none;animation:pin .5s var(--ease)}
 .pane.on{display:block}
 @keyframes pin{from{opacity:0;transform:translateX(var(--dx,-24px))}to{opacity:1;transform:none}}
@@ -393,10 +395,10 @@ footer .soc svg{width:20px;height:20px}
 .pc.feat h3{font-size:36px}
 @media (min-width:1000px){.pc.feat{flex-basis:370px}}
 /* barber photo pours in like water */
-.pc .orb .im{clip-path:circle(0% at 50% 100%);transition:clip-path 1.5s cubic-bezier(.65,0,.2,1) calc(var(--d,0s) + .2s)}
+.pc .orb .im{clip-path:circle(0% at 50% 100%);transition:clip-path .7s cubic-bezier(.3,.7,.2,1) calc(var(--d,0s) * .5)}
 .pc.in .orb .im{clip-path:circle(150% at 50% 100%)}
 .pc .orb .yb{opacity:0;transform:rotate(-6deg) scale(.3) translateY(20px)}
-.pc.in .orb .yb{opacity:1;transform:rotate(-6deg);transition:transform .9s var(--spring) calc(var(--d,0s) + 1.2s),opacity .4s calc(var(--d,0s) + 1.2s)}
+.pc.in .orb .yb{opacity:1;transform:rotate(-6deg);transition:transform .6s var(--spring) calc(var(--d,0s) * .5 + .45s),opacity .3s calc(var(--d,0s) * .5 + .45s)}
 /* ===== water ripple on press ===== */
 .btn,.bkb,.opt,.it,.day,.tm,.pc .act .w{position:relative;overflow:hidden}
 .opt.on .rd::after{animation:jelly .7s var(--ease)}
@@ -537,7 +539,7 @@ transform:translateY(calc(var(--dp) * -.5));transition:transform .16s cubic-bezi
  <div class="sh"><div class="kick">03 · ACADEMY</div><h2 class="bw">من الصفر إلى الاحتراف.</h2><p>دورة حلاقة رجالية مكثّفة، تتعلّم بيها المهنة على إيد الأستاذ احمد وضاح.</p></div>
  <div class="ac">
   <div class="acv g card rv">
-   <div class="acn"><b class="num">40</b><span>يوم تدريب<small>من أول مسكة مقص لحد الاحتراف</small></span></div>
+   <div class="acn"><b class="num cu" data-to="40">40</b><span>يوم تدريب<small>من أول مسكة مقص لحد الاحتراف</small></span></div>
    <div class="comb" aria-hidden="true"><div class="cb"></div><div class="ct"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i></div></div>
    <div class="cl" aria-hidden="true"><span>اليوم 1</span><span>اليوم 40</span></div>
    <div class="mnt"><img src="img/waddah.jpg" alt="" width="720" height="900" loading="lazy"><div><b>بإشراف الأستاذ احمد وضاح</b><span>12 سنة في الحلاقة الرجالية</span></div></div>
@@ -712,6 +714,9 @@ document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.ta
 document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.spot');if(c&&!c.contains(e.relatedTarget))c.style.setProperty('--so','0')});
 addEventListener('pointermove',function(e){if(e.pointerType==='mouse')H.style.setProperty('--ang',(100+e.clientX/innerWidth*80)+'deg')},{passive:true});
 
+/* ---------- page scroll lock (sheet open) ---------- */
+try{history.scrollRestoration='manual'}catch(e){}
+var lockY=0,locked=false;function lockPage(on){var b=document.body.style;if(on===locked)return;locked=on;if(on){lockY=scrollY;H.classList.add('lock');b.position='fixed';b.top=-lockY+'px';b.left='0';b.right='0';b.width='100%'}else{H.classList.remove('lock');b.position='';b.top='';b.left='';b.right='';b.width='';H.style.scrollBehavior='auto';scrollTo(0,lockY);H.style.scrollBehavior='';var y=lockY;setTimeout(function(){if(Math.abs(scrollY-y)>2&&!locked)scrollTo(0,y)},60)}}
 /* ---------- dock ---------- */
 var dock=$('#dock');function onScroll(){var y=scrollY,show=y>innerHeight*.75&&!bk.on&&(innerHeight+y<document.documentElement.scrollHeight-200);dock.classList.toggle('on',show);H.classList.toggle('dk',show)}
 addEventListener('scroll',onScroll,{passive:true});
@@ -725,9 +730,9 @@ function cur(){return bk.i>=flow().length?'done':flow()[bk.i]}
 function price(){if(!bk.sv)return 0;var s=SV[bk.sv];return s.vip&&bk.bar==='waddah'?s.vip:s.p}
 function openBk(o){o=o||{};if(o.sv){bk.sv=o.sv;if(CAT[o.sv]!=='hair')bk.bar=null}if(o.bar){bk.bar=o.bar}
  bk.i=o.sv?1:0;
- bk.dir=1;bk.on=true;sheet.classList.add('on');H.classList.add('lock');dock.classList.remove('on');render();try{history.pushState({bk:1},'')}catch(e){}}
+ bk.dir=1;bk.on=true;sheet.classList.add('on');lockPage(true);dock.classList.remove('on');render();try{history.pushState({bk:1},'')}catch(e){}}
 function resetBk(){bk.sv=null;bk.bar=null;bk.day=null;bk.time=null;$('#fName').value='';$('#fNote').value=''}
-function closeBk(fromPop){if(!bk.on)return;bk.on=false;sheet.classList.remove('on');H.classList.remove('lock');if(cur()==='done')resetBk();onScroll();if(!fromPop&&history.state&&history.state.bk)history.back()}
+function closeBk(fromPop){if(!bk.on)return;bk.on=false;sheet.classList.remove('on');lockPage(false);if(cur()==='done')resetBk();onScroll();if(!fromPop&&history.state&&history.state.bk)history.back()}
 addEventListener('popstate',function(){if(bk.on)closeBk(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.on)closeBk()});
 $$('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeBk()})});
@@ -795,8 +800,8 @@ function playDone(){var d=$('#done');d.classList.remove('play');void d.offsetWid
 var SEAT={dep:50000,payLink:''}; /* dep: deposit in IQD (0 = confirmed on WhatsApp). payLink: card payment page, once a gateway exists */
 (function(){var m=$('#seat'),pay='cash',on=false;
  $('#stDep').textContent=SEAT.dep?SEAT.dep.toLocaleString('en-US')+' د.ع':'يتأكد مبلغه وياك على الواتساب';
- function open(){on=true;$('#stForm').hidden=false;$('#stDone').hidden=true;$('#stFt').hidden=false;$('#stErr').textContent='';m.classList.add('on');H.classList.add('lock');dock.classList.remove('on');try{history.pushState({st:1},'')}catch(e){}}
- function close(fromPop){if(!on)return;on=false;m.classList.remove('on');H.classList.remove('lock');onScroll();if(!fromPop&&history.state&&history.state.st)history.back()}
+ function open(){on=true;$('#stForm').hidden=false;$('#stDone').hidden=true;$('#stFt').hidden=false;$('#stErr').textContent='';m.classList.add('on');lockPage(true);dock.classList.remove('on');try{history.pushState({st:1},'')}catch(e){}}
+ function close(fromPop){if(!on)return;on=false;m.classList.remove('on');lockPage(false);onScroll();if(!fromPop&&history.state&&history.state.st)history.back()}
  $('#seatBtn').addEventListener('click',open);
  $$('[data-sclose]').forEach(function(b){b.addEventListener('click',function(){close()})});
  addEventListener('popstate',function(){if(on)close(true)});
@@ -921,14 +926,14 @@ function startHero(){if(heroOn)return;heroOn=true;const el=document.getElementBy
  let tx=0,ty=0,cx=0,cy=0;const hero=el.parentElement;
  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5)*2;ty=((e.clientY-b.top)/b.height-.5)*2},{passive:true});hero.addEventListener('pointerleave',()=>{tx=ty=0});
  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=cl(e.gamma/30,-1,1);ty=cl((e.beta-45)/30,-1,1)});
- let spin=0,spinV=0;hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;spinV+=Math.PI*2},{passive:true});
+ let spin=0,spinV=0;
  const go=()=>{r.render(scene,cam);heroReady=true;el.classList.add('ready');if(!H.classList.contains('intro'))document.body.classList.add('go')};
  (r.compileAsync?r.compileAsync(scene,cam):Promise.resolve(r.compile(scene,cam))).then(go,go);
  const t0=performance.now();
  const tick=now=>{requestAnimationFrame(tick);if(!heroReady||H.classList.contains('intro')&&!document.getElementById('intro').classList.contains('out'))return;const bb=el.getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight||document.hidden)return;const t=(now-t0)/1000;
   cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;const auto=reduce?0:t*.45,sp=reduce?1:E.out(seg(t,0,1.6)),sc=cl(scrollY/innerHeight,0,1);
-  const gp=reduce?0:(t%5.5)/5.5;glint.intensity=reduce?0:Math.sin(Math.PI*cl((gp-.05)/.35))*60;glint.position.x=-6+cl((gp-.05)/.35)*12;spin+=(spinV-spin)*.07;holder.scale.setScalar(base*(.72+.28*sp)*(1-sc*.12));holder.rotation.y=(1-sp)*-1.4+Math.sin(auto)*.22+cx*.7+spin;holder.rotation.x=-.22+Math.cos(auto*.8)*.12+cy*.4+sc*.5;
-  holder.position.y=baseY+(reduce?0:Math.sin(t*1.1)*.06)+sc*1.2;holder.position.x=baseX;r.render(scene,cam)};
+  glint.intensity=0;holder.scale.setScalar(base*(.86+.14*sp));holder.rotation.y=0;holder.rotation.x=-.12;
+  holder.position.y=baseY+(reduce?0:Math.sin(t*1.3)*.16)+sc*1.2;holder.position.x=baseX;r.render(scene,cam)};
  requestAnimationFrame(tick)}
 
 document.fonts&&await document.fonts.load('900 100px "Inter Tight"').catch(()=>{});
