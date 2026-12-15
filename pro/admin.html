@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a0710">
+<title>PRO CUT · لوحة الحجوزات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&family=Alexandria:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#390F1B;--rose:#d9607f;--blush:#f1c9d3;--cream:#f7f0ec;--bg:#12040a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--txt:rgba(247,240,236,.95);--mut:rgba(247,240,236,.62);--dim:rgba(247,240,236,.4);
+ --ok:#7fd6a4;--warn:#f3c86b;--bad:#ff8f9c;--f:"IBM Plex Sans Arabic",system-ui,sans-serif;--fn:"Readex Pro",sans-serif;--fd:"Alexandria",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color:var(--txt);font:15px/1.55 var(--f)}
+body{min-height:100vh;background:radial-gradient(120% 60% at 80% -10%,rgba(122,32,56,.55),transparent 60%),radial-gradient(90% 50% at 0% 110%,rgba(90,22,40,.45),transparent 60%);padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lg{width:100%;max-width:380px;background:var(--card);border-radius:28px;padding:30px 24px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px #000}
+.brand{font:800 22px var(--fd);letter-spacing:.02em}.brand small{display:block;font:500 13px var(--f);color:var(--mut);margin-top:4px;letter-spacing:0}
+.fl{display:block;margin-top:16px}.fl b{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 4px 6px}
+.fl input{width:100%;font-size:16px;background:rgba(255,255,255,.06);border:0;border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);outline:none}
+.fl input:focus{box-shadow:inset 0 0 0 1.5px var(--blush)}
+.pri{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:20px;border-radius:999px;background:linear-gradient(180deg,#fff,var(--blush));color:var(--wine);font-weight:700;box-shadow:0 5px 0 #b98a96,0 12px 24px -8px rgba(0,0,0,.6);transition:transform .12s,box-shadow .12s}
+.pri:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a96,0 6px 14px -8px rgba(0,0,0,.6)}
+.pri[disabled]{opacity:.6;pointer-events:none}
+.msg{min-height:1.4em;margin-top:12px;font-size:13px;color:var(--bad)}
+/* top */
+.top{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 0 12px;background:linear-gradient(180deg,rgba(18,4,10,.96),rgba(18,4,10,.85));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top .brand{flex:1;font-size:18px}.top .brand small{font-size:12px;margin-top:0}
+.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 14px}
+.st{background:var(--card);border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.st b{display:block;font:700 24px var(--fn);line-height:1.1}.st span{font-size:12px;color:var(--mut)}
+.st.hl{background:linear-gradient(160deg,rgba(217,96,127,.35),rgba(217,96,127,.08))}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* filters */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--cream);color:var(--wine);box-shadow:none}
+.chip i{font-style:normal;font:600 12px var(--fn);margin-inline-start:6px;opacity:.7}
+.tools{display:flex;gap:8px;margin:12px 0 4px}
+.tools input,.tools select{height:44px;border-radius:14px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;outline:none;font-size:15px}
+.tools input{flex:1;min-width:0}.tools select{flex:none;max-width:42%}
+.tools select option{background:#2a0a14}
+/* list */
+.day{margin:22px 4px 10px;font-size:13px;font-weight:700;color:var(--blush);display:flex;justify-content:space-between}
+.day small{color:var(--dim);font-weight:500}
+.bk{background:var(--card);border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;position:relative}
+.bk.st-cancelled,.bk.st-noshow{opacity:.55}
+.bk.fresh{box-shadow:inset 0 0 0 1.5px var(--rose)}
+.tm{grid-row:span 3;min-width:66px;text-align:center;border-radius:16px;background:rgba(255,255,255,.06);padding:8px 6px;align-self:start}
+.tm b{display:block;font:700 19px var(--fn)}.tm span{font-size:11px;color:var(--mut)}
+.nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:16px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.pill.new{background:rgba(243,200,107,.18);color:var(--warn)}.pill.confirmed{background:rgba(127,214,164,.16);color:var(--ok)}.pill.done{background:rgba(255,255,255,.12);color:var(--txt)}
+.pill.cancelled,.pill.noshow{background:rgba(255,143,156,.14);color:var(--bad)}
+.ds{font-size:13.5px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.meta a{color:var(--blush);text-decoration:none;font-family:var(--fn)}
+.meta .cd{font-family:var(--fn);letter-spacing:.06em;color:var(--dim)}
+.acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ab{height:36px;padding:0 13px;border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
+.ab.ok{background:rgba(127,214,164,.16);color:var(--ok)}.ab.wa{color:#9fe6b8}.ab.del{color:var(--bad);margin-inline-start:auto}
+.ab[disabled]{opacity:.4;pointer-events:none}
+.empty{text-align:center;color:var(--dim);padding:50px 10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--cream);color:var(--wine);font-weight:700;padding:12px 20px;border-radius:999px;transition:.3s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<section class="login" id="vLogin" hidden>
+ <form class="lg" id="fLogin" autocomplete="on">
+  <div class="brand">PRO CUT<small>لوحة الحجوزات · للإدارة فقط</small></div>
+  <label class="fl"><b>الإيميل</b><input id="lE" type="email" dir="ltr" autocomplete="username" required></label>
+  <label class="fl"><b>كلمة المرور</b><input id="lP" type="password" dir="ltr" autocomplete="current-password" required></label>
+  <button class="pri" id="lGo" type="submit">دخول</button>
+  <p class="msg" id="lMsg" role="alert"></p>
+ </form>
+</section>
+
+<section id="vApp" hidden>
+ <header class="top"><div class="wrap">
+  <div class="brand">PRO CUT<small id="who">لوحة الحجوزات</small></div>
+  <button class="ib" id="bRef" type="button" aria-label="تحديث"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+  <button class="ib" id="bOut" type="button" aria-label="خروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+ </div></header>
+ <main class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="chips" id="chips"></div>
+  <div class="tools"><input id="q" type="search" placeholder="بحث بالاسم أو الرقم أو رقم الحجز"><select id="fb"></select></div>
+  <div id="list"></div>
+ </main>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){'use strict';
+var SB={url:'https://bpkulgcrjylrrovlnnuj.supabase.co',key:'sb_publishable_1t4w_vqxaGWOWP3B5tSQUw_N4MB52Ec'},SK='pc.admin.ses';
+var SV={full:'حلاقة كاملة',cut:'حلاقة شعر + تسريحة',style:'تسريحة + سشوار',hb:'هايدرافيشل أساسي',hv:'هايدرافيشل VIP',hands:'باديكير ومانيكير · إيدين',feet:'باديكير ومانيكير · رجلين',both:'باديكير ومانيكير · إيدين + رجلين'};
+var BR={waddah:'احمد وضاح',ghadeer:'غدير',suwaidi:'احمد السويدي',rokan:'روكان',hassan:'حسن',any:'أول حلاق متاح',skin:'قسم البشرة',nails:'قسم الأظافر'};
+var ST={new:'جديد',confirmed:'مؤكَّد',done:'تم',cancelled:'ملغي',noshow:'ما إجه'};
+var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MO=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var all=[],seen=null,tab='today',timer=null;
+
+/* ---------- auth ---------- */
+function ses(){try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}}
+function setSes(j){if(!j){localStorage.removeItem(SK);return}localStorage.setItem(SK,JSON.stringify({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,em:j.user&&j.user.email}))}
+function req(path,o){o=o||{};var h={apikey:SB.key,'Content-Type':'application/json'},s=o.auth?ses():null;if(s)h.Authorization='Bearer '+s.at;if(o.prefer)h.Prefer=o.prefer;
+ return fetch(SB.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'}).then(function(r){
+  if(!r.ok)return r.text().then(function(t){var e=new Error(t);e.status=r.status;try{e.j=JSON.parse(t)}catch(_){}throw e});return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
+function fresh(){var s=ses();if(!s)return Promise.reject(new Error('no session'));if(Date.now()<s.exp)return Promise.resolve(s);
+ return req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt}}).then(function(j){var em=s.em;setSes(j);var n=ses();n.em=n.em||em;localStorage.setItem(SK,JSON.stringify(n));return n},function(e){setSes(null);throw e})}
+function api(path,o){o=o||{};o.auth=true;return fresh().then(function(){return req(path,o)})}
+
+function showLogin(m){clearInterval(timer);$('#vApp').hidden=true;$('#vLogin').hidden=false;$('#lMsg').textContent=m||''}
+$('#fLogin').addEventListener('submit',function(e){e.preventDefault();var b=$('#lGo');b.disabled=true;b.textContent='لحظة…';$('#lMsg').textContent='';
+ req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#lE').value.trim(),password:$('#lP').value}}).then(function(j){setSes(j);$('#lP').value='';return enter()})
+ .catch(function(err){showLogin(err&&err.status===400?'الإيميل أو كلمة المرور غلط.':'ما گدرنا نتصل، تأكد من الإنترنت.')}).then(function(){b.disabled=false;b.textContent='دخول'})});
+$('#bOut').addEventListener('click',function(){var s=ses();if(s)req('/auth/v1/logout',{method:'POST',auth:true}).catch(function(){});setSes(null);showLogin()});
+
+function enter(){return api('/rest/v1/pc_admins?select=user_id').then(function(r){
+ if(!r||!r.length){setSes(null);showLogin('هذا الحساب ما عنده صلاحية على لوحة PRO CUT.');return}
+ $('#vLogin').hidden=true;$('#vApp').hidden=false;$('#who').textContent=(ses()||{}).em||'لوحة الحجوزات';load();clearInterval(timer);timer=setInterval(function(){if(!document.hidden)load(true)},30000)})}
+
+/* ---------- data ---------- */
+function bgd(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {key:p.year+'-'+p.month+'-'+p.day,hm:p.hour+':'+p.minute}}
+function load(quiet){var b=$('#bRef');b.classList.add('spin');return api('/rest/v1/pc_bookings?select=*&order=created_at.desc&limit=1000').then(function(r){
+  var ids=(r||[]).map(function(x){return x.id}),fr=[];if(seen)fr=ids.filter(function(i){return seen.indexOf(i)<0});
+  if(quiet&&fr.length){toast(fr.length===1?'وصل حجز جديد':'وصل '+fr.length+' حجوزات جديدة');try{navigator.vibrate&&navigator.vibrate([20,60,20])}catch(e){}}
+  seen=ids;all=(r||[]).map(function(x){x.fresh=fr.indexOf(x.id)>=0;return x});render()})
+ .catch(function(e){if(e&&(e.status===401||e.message==='no session'))showLogin('انتهت الجلسة، سجّل دخول مرة ثانية.');else toast('ما گدرنا نحدّث، تأكد من الإنترنت')}).then(function(){b.classList.remove('spin')})}
+$('#bRef').addEventListener('click',function(){load()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('#vApp').hidden)load(true)});
+
+function dayName(k){var t=bgd().key;if(k===t)return 'اليوم';var d=new Date(k+'T00:00:00Z'),n=new Date(t+'T00:00:00Z'),df=Math.round((d-n)/864e5);if(df===1)return 'باچر';if(df===-1)return 'أمس';return WD[d.getUTCDay()]}
+function dayFull(k){var d=new Date(k+'T00:00:00Z');return d.getUTCDate()+' '+MO[d.getUTCMonth()]}
+function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3);return (h>12?h-12:h||12)+':'+m}
+function money(n){return (Number(n)||0).toLocaleString('en-US')+' د.ع'}
+function waLink(p){p=String(p||'').replace(/\D/g,'');if(p.charAt(0)==='0')p=p.slice(1);return 'https://wa.me/964'+p}
+function live(x){return x.status!=='cancelled'&&x.status!=='noshow'}
+
+function pick(){var t=bgd(),q=$('#q').value.trim().toLowerCase(),fb=$('#fb').value;
+ return all.filter(function(x){
+  if(tab==='today'&&!(x.type==='booking'&&x.date===t.key))return false;
+  if(tab==='next'&&!(x.type==='booking'&&x.date>t.key))return false;
+  if(tab==='past'&&!(x.type==='booking'&&x.date<t.key))return false;
+  if(tab==='course'&&x.type!=='course')return false;
+  if(tab==='new'&&x.status!=='new')return false;
+  if(fb&&x.barber!==fb)return false;
+  if(q&&(x.name+' '+x.phone+' '+x.id).toLowerCase().indexOf(q)<0)return false;return true})
+ .sort(function(a,b){if(a.type!==b.type)return a.type==='booking'?-1:1;if(a.type==='course')return b.created_at<a.created_at?-1:1;
+  var k=(a.date+a.time).localeCompare(b.date+b.time);return tab==='past'?-k:k})}
+
+function render(){var t=bgd(),today=all.filter(function(x){return x.type==='booking'&&x.date===t.key&&live(x)});
+ $('#stats').innerHTML=[['حجوزات اليوم',today.length,1],['تنتظر تأكيد',all.filter(function(x){return x.status==='new'}).length],['دخل اليوم المتوقع',(today.reduce(function(s,x){return s+(x.total||0)},0)/1000)+'k'],['مقاعد الأكاديمية',all.filter(function(x){return x.type==='course'&&live(x)}).length]]
+  .map(function(s){return '<div class="st'+(s[2]?' hl':'')+'"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('');
+ var C=[['today','اليوم'],['next','القادمة'],['new','الجديدة'],['course','الأكاديمية'],['past','السابقة'],['all','الكل']];
+ var cnt=function(k){var o=tab;tab=k;var n=pick().length;tab=o;return n};
+ $('#chips').innerHTML=C.map(function(c){return '<button class="chip'+(tab===c[0]?' on':'')+'" data-t="'+c[0]+'" type="button">'+c[1]+'<i>'+cnt(c[0])+'</i></button>'}).join('');
+ var L=pick(),h='',last=null;
+ L.forEach(function(x){var g=x.type==='course'?'course':x.date;if(g!==last){last=g;var n=L.filter(function(y){return (y.type==='course'?'course':y.date)===g}).length;
+   h+='<div class="day">'+(g==='course'?'حجوزات مقاعد الأكاديمية':dayName(g)+' · '+dayFull(g))+'<small>'+n+' حجز</small></div>'}
+  var sv=(x.services||[]).map(function(s){return SV[s]||s}).join(' + ');
+  h+='<article class="bk st-'+x.status+(x.fresh?' fresh':'')+'" data-id="'+esc(x.id)+'">'+
+   (x.type==='course'?'<div class="tm"><b>40</b><span>يوم</span></div>':'<div class="tm"><b>'+t12(x.time)+'</b><span>'+(+(x.time||'0').slice(0,2)>=12?'مساءً':'صباحاً')+'</span></div>')+
+   '<div class="nm">'+esc(x.name)+'<span class="pill '+x.status+'">'+ST[x.status]+'</span></div>'+
+   '<div class="ds">'+(x.type==='course'?'مقعد بدورة الأكاديمية · العربون '+(x.pay==='card'?'ماستر كارد':'كاش')+(x.total?' · '+money(x.total):''):esc(sv)+(x.barber&&x.barber!=='skin'&&x.barber!=='nails'?' · '+esc(BR[x.barber]||x.barber):'')+' · '+money(x.total))+'</div>'+
+   '<div class="meta"><a href="tel:'+esc(x.phone)+'" dir="ltr">'+esc(x.phone)+'</a><span class="cd" dir="ltr">'+esc(x.id)+'</span>'+(x.note?'<span>📝 '+esc(x.note)+'</span>':'')+'</div>'+
+   '<div class="acts">'+
+    (x.status==='new'?'<button class="ab ok" data-s="confirmed" type="button">تأكيد</button>':'')+
+    (x.status==='new'||x.status==='confirmed'?'<button class="ab" data-s="done" type="button">تم</button>'+(x.type==='booking'?'<button class="ab" data-s="noshow" type="button">ما إجه</button>':'')+'<button class="ab" data-s="cancelled" type="button">إلغاء</button>':'<button class="ab" data-s="new" type="button">رجّعه جديد</button>')+
+    '<a class="ab wa" href="'+waLink(x.phone)+'" target="_blank" rel="noopener">واتساب</a><button class="ab del" data-del type="button">حذف</button></div></article>'});
+ $('#list').innerHTML=h||'<div class="empty">'+(tab==='today'?'ما اكو حجوزات اليوم بعد.':'ما اكو حجوزات هنا.')+'</div>'}
+
+$('#chips').addEventListener('click',function(e){var c=e.target.closest('[data-t]');if(c){tab=c.dataset.t;render()}});
+$('#q').addEventListener('input',render);$('#fb').addEventListener('change',render);
+$('#fb').innerHTML='<option value="">كل الحلاقين</option>'+Object.keys(BR).filter(function(k){return k!=='any'}).map(function(k){return '<option value="'+k+'">'+BR[k]+'</option>'}).join('');
+
+$('#list').addEventListener('click',function(e){var card=e.target.closest('.bk');if(!card)return;var id=card.dataset.id,x=all.filter(function(y){return y.id===id})[0];if(!x)return;
+ var s=e.target.closest('[data-s]');
+ if(s){var to=s.dataset.s,old=x.status;card.querySelectorAll('.ab').forEach(function(b){b.disabled=true});
+  api('/rest/v1/pc_bookings?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{status:to},prefer:'return=minimal'}).then(function(){x.status=to;x.fresh=false;render();toast(ST[to])},
+   function(err){x.status=old;render();toast(err&&err.j&&/slot/.test(err.j.message||'')?'هذا الوقت صار محجوز لغيره':'ما گدرنا نحفظ، جرّب مرة ثانية')});return}
+ if(e.target.closest('[data-del]')){if(!confirm('تحذف حجز '+x.name+' ('+x.id+') نهائياً؟ ما يرجع بعد الحذف.'))return;
+  api('/rest/v1/pc_bookings?id=eq.'+encodeURIComponent(id),{method:'DELETE',prefer:'return=minimal'}).then(function(){all=all.filter(function(y){return y.id!==id});render();toast('انحذف')},function(){toast('ما گدرنا نحذف، جرّب مرة ثانية')})}});
+
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+
+if(ses())enter().catch(function(){showLogin()});else showLogin();
+})();
+</script>
+</body>
+</html>
