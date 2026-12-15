@@ -643,7 +643,7 @@ function startHero(){if(heroOn)return;heroOn=true;const el=document.getElementBy
  const obj=logoMesh(),holder=new THREE.Group();holder.add(obj);scene.add(holder);
  let base=1,ly=.36,baseY=0,baseX=0;
  const size=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const tan=Math.tan(THREE.MathUtils.degToRad(16)),v0=2*8.6*tan,w0=v0*cam.aspect;const side=cam.aspect>1.2&&w>=900,rtl=H.dir==='rtl',lx=side?(rtl?.3:.7):.5;ly=side?.5:cam.aspect<.8?.37:.36;base=side?Math.min(.34*w0/1.96,.5*v0/1.67):Math.min(.62*w0/1.96,.36*v0/1.67);baseY=v0*(.5-ly);baseX=w0*(lx-.5);
+  const tan=Math.tan(THREE.MathUtils.degToRad(16)),v0=2*8.6*tan,w0=v0*cam.aspect;const side=cam.aspect>1.2&&w>=900,rtl=H.dir==='rtl',lx=side?(rtl?.3:.7):.5;const tall=cam.aspect<.7;ly=side?.5:tall?.37:.3;base=side?Math.min(.34*w0/1.96,.5*v0/1.67):Math.min(.62*w0/1.96,(tall?.36:.25)*v0/1.67);baseY=v0*(.5-ly);baseX=w0*(lx-.5);
   const vb=2*11.8*tan;bg.scale.set(vb*cam.aspect,vb,1);if(bgm.map)bgm.map.dispose();bgm.map=backdrop(cam.aspect,ly,lx);bgm.needsUpdate=true};
  let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(size,120)});ro.observe(el);size();addEventListener('pclang',size);
  let tx=0,ty=0,cx=0,cy=0;const hero=el.parentElement;
