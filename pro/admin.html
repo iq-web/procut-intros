@@ -266,7 +266,7 @@ function tick(){var t=bgd(),D=week()[0];$('#clock').textContent=WD[D.w]+' '+D.d+
 function load(quiet){var b=$('#bRef');b.classList.add('spin');return api('/rest/v1/pc_bookings?select=*&order=created_at.desc&limit=2000').then(function(r){
   r=r||[];var ids=r.map(function(x){return x.id}),fr=seen?ids.filter(function(i){return seen.indexOf(i)<0}):[];
   if(quiet&&fr.length){toast(fr.length===1?'وصل حجز جديد':'وصل '+fr.length+' حجوزات جديدة');try{navigator.vibrate&&navigator.vibrate([20,60,20])}catch(e){}}
-  seen=ids;all=r.map(function(x){x.fresh=fr.indexOf(x.id)>=0;return x});render();if(openId)openSheet(openId,true)})
+  seen=ids;all=r.map(function(x){x.fresh=fr.indexOf(x.id)>=0;return x});if(!(quiet&&view==='site'))render();if(openId)openSheet(openId,true)})
  .catch(function(e){if(e&&(e.status===401||e.message==='no session'))showLogin('انتهت الجلسة، سجّل دخول مرة ثانية.');else toast('ما گدرنا نحدّث، تأكد من الإنترنت')}).then(function(){b.classList.remove('spin')})}
 $('#bRef').addEventListener('click',function(){loadC().catch(function(){});load()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('#vApp').hidden){tick();load(true)}});
