@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="img/waddah.jpg">
 <script>
 (function(){var h=document.documentElement,seen=false;try{seen=sessionStorage.getItem('pcIntro')}catch(e){}
- if(false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro');if('scrollRestoration' in history&&h.classList.contains('intro'))history.scrollRestoration='manual'})();
+ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro');if('scrollRestoration' in history&&h.classList.contains('intro'))history.scrollRestoration='manual'})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"PRO CUT — Barbershop & Academy","telephone":"+9647761977702","address":{"@type":"PostalAddress","addressLocality":"Baghdad","addressCountry":"IQ"},"geo":{"@type":"GeoCoordinates","latitude":33.3195,"longitude":44.3327},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:59"}],"sameAs":["https://www.instagram.com/procutiq"],"priceRange":"10,000–40,000 IQD"}</script>
 <style>
@@ -496,6 +496,7 @@ transform:translateY(calc(var(--dp) * -.5));transition:transform .16s cubic-bezi
 @media (min-width:1800px){.wrap{width:min(1440px,100% - 80px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.rv,.bw .w{opacity:1;transform:none;filter:none}}
 
+html.intro .hero .lg,html.intro .hero .lg *,html.intro .hero .lg::before,html.intro .hero .lg::after{animation-play-state:paused!important}
 .hero .fallback{background:none}
 .hero .lg{position:relative;display:grid;place-items:center}
 .hero .lg svg{display:block;width:min(54vw,330px);height:auto;fill:#fff;overflow:visible}
@@ -977,7 +978,7 @@ function backdrop(aspect,ly,lx){const w=2048,h=Math.min(4096,Math.round(w/aspect
  x.fillStyle='rgba(255,255,255,.05)';const st=w/18;for(let i=st/2;i<w;i+=st)x.fillRect(i,0,1.5,h);
  /* backdrop text removed */
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-function startHero(){if(heroOn)return;heroOn=true;document.body.classList.add('go');return;const el=document.getElementById('hero3d');if(!gl2){document.body.classList.add('go');return}
+function startHero(){if(heroOn)return;heroOn=true;heroReady=true;document.body.classList.add('go');return;const el=document.getElementById('hero3d');if(!gl2){document.body.classList.add('go');return}
  let r;try{r=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){heroReady=true;return}
  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth>1400?2.5:innerWidth<700?1.75:2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;el.prepend(r.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color('#390F1B');const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(r),.04).texture;
